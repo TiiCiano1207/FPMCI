@@ -2,7 +2,7 @@
   "deploymentAllowed": true,
   "candidateOnly": true,
   "releaseAccepted": false,
-  "scope": "FPMCI 1.2.0 Build 26581806 compatibility update: exact executable hash added; camera and carry-capacity sites independently relocated and guarded by exact signatures. Native regression, package and launch preflight checks are required. The incompatible integrated special-weapon loadout module was removed. Updated-game session acceptance remains pending.",
+  "scope": "FPMCI 1.2.1 Build 26581806 compatibility update: exact executable hash added; camera and carry-capacity sites independently relocated and guarded by exact signatures. Native regression, package and launch preflight checks passed. The incompatible integrated special-weapon loadout module was removed. Updated-game session acceptance remains pending.",
   "nativeControllerVersion": "2.4.2",
   "gameBuild": "26581806"
 }

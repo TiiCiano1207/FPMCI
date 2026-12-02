@@ -2,11 +2,15 @@
   "source_version": "2.4.2",
   "snapshot_date": "2026-12-02",
   "native_sha256": "5740288A312F14B490BB05D1DB8436889F071B40DB5D62A93E18A87A3205CFED",
-  "note": "FPMCI 1.2.0 Build 26581806 compatibility update: exact executable hash and relocated native camera/HUD-ammunition/rearm signatures; native regressions, workbench build, package validation and launch preflight only. Integrated SP Weapon Customizer removed after the game update made it incompatible. Updated-game live acceptance remains pending.",
+  "note": "FPMCI 1.2.1: Steam Build 26581806 executable validation and relocated native camera/HUD-ammunition/rearm signatures; incompatible integrated special-weapon loadout removed; carry-capacity, guidance and proximity-fuse controls retained; inactive logs bounded. Native regressions, workbench configuration/UI regressions, package validation and launch preflight passed. Updated-game live acceptance remains pending.",
   "files": [
     {
       "path": "Backup-Retention.ps1",
       "sha256": "32646d6731ecfe74ffea4780608045ace65fc0f854e2e26eabc50a83dce37e91"
+    },
+    {
+      "path": "CHANGELOG-1.2.1.md",
+      "sha256": "1ed7e9364adde55b695986f5a65f239a33a421968c532ceb694609ddf8c7a8f5"
     },
     {
       "path": "Check-Package.ps1",
@@ -18,7 +22,7 @@
     },
     {
       "path": "ExtraMods-Settings.ps1",
-      "sha256": "0c9fe769561aa2f181c9c4f325b1c74a6a940e3d29fa3ff6fd7a9caf05df0623"
+      "sha256": "b05cda40c9569662073c08b4a11d75aec1fa96c60070017d9449a6780ace825e"
     },
     {
       "path": "Gui-Core.ps1",
@@ -26,7 +30,7 @@
     },
     {
       "path": "Launch-Offline.ps1",
-      "sha256": "fda8aca4b97e543f1409ff4da2cc9e1deaf18ec3de8b13d57647811efd4e5108"
+      "sha256": "6013120ea71f6cb471b98478d095acd21ecb5e1539d22dac012cd3307e42fde1"
     },
     {
       "path": "licenses/AcePilots-MIT.txt",
@@ -830,7 +834,7 @@
     },
     {
       "path": "source/SettingsTool/AcePilots.cs",
-      "sha256": "d8e18947eb1b241236f1efc4cbc188a353bb61a5e9d07c033808e84b41667fa9"
+      "sha256": "fe8f3c2dc7518de158bf637bdb0b12006d29067b6e3797f5530a069cd9b9cb36"
     },
     {
       "path": "source/SettingsTool/App.cs",
@@ -846,7 +850,7 @@
     },
     {
       "path": "source/SettingsTool/AssemblyInfo.cs",
-      "sha256": "6d9b6f0a072a34dba9e704d6bb5763f73e9d679a540a9e02e6eb0454207818b7"
+      "sha256": "a9aa31adff8241435c407e4749d5cf94340492e33babc433c8008681583f22db"
     },
     {
       "path": "source/SettingsTool/Bootstrap.xaml",
