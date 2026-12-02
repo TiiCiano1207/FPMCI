@@ -227,10 +227,10 @@ function Move-AC8ExtraMod([string]$Root,[string]$Name,[string]$Target,[bool]$Bef
 }
 
 function Get-AC8EnabledExtraMods([string]$Root) {
- if(Test-Path -LiteralPath (Join-Path $Root 'multirole-balance.enabled')){
-  if(Test-Path -LiteralPath (Join-Path $Root 'ue4ss-mods/SPWeaponCustomizer')){throw '请先停用附加 MOD 中的 SPWeaponCustomizer，避免两套武器菜单同时加载。'}
-  $source=Join-Path $Root 'optional-mods/SPWeaponCustomizer'
-  [pscustomobject]@{Name='SPWeaponCustomizer';Path=$source;Files=@(Get-AC8Snapshot $source)}
+ if(Test-Path -LiteralPath (Join-Path $Root 'carry-capacity-probe.enabled') -PathType Leaf){
+  $source=Join-Path $Root 'optional-mods/FPMCICarryCapacity'
+  if(Test-Path -LiteralPath (Join-Path $Root 'ue4ss-mods/FPMCICarryCapacity')){throw '发现重复的携带量模块。'}
+  [pscustomobject]@{Name='FPMCICarryCapacity';Path=$source;Files=@(Get-AC8Snapshot $source)}
  }
  $folder=Join-Path $Root 'ue4ss-mods'
  if(!(Test-Path -LiteralPath $folder)){return}
@@ -301,13 +301,15 @@ function Invoke-AC8ExtraModAction($Request,[string]$Root) {
    throw '请先结束当前会话并完成恢复，再管理附加 MOD。'
   }
   if($Request.Action -in @('HudSave','HudEnable','HudDisable')){return Invoke-AC8HudAction $Request $Root}
-  if($Request.Action -in @('BalanceEnable','BalanceDisable')){
-   $flag=Join-Path $Root 'multirole-balance.enabled'
-   if($Request.Action -eq 'BalanceEnable'){
-    if(Test-Path -LiteralPath (Join-Path $Root 'ue4ss-mods/SPWeaponCustomizer')){throw '请先停用附加 MOD 中的 SPWeaponCustomizer。'}
+  if($Request.Action -in @('CarryCapacityEnable','CarryCapacityDisable')){
+   $flag=Join-Path $Root 'carry-capacity-probe.enabled'
+   if($Request.Action -eq 'CarryCapacityEnable'){
+    foreach($file in @('Scripts/main.lua','native/fpmci_capacity.dll')){
+     if(!(Test-Path -LiteralPath (Join-Path $Root "optional-mods/FPMCICarryCapacity/$file") -PathType Leaf)){throw '携带量模块不完整。'}
+    }
     if(!(Test-Path -LiteralPath $flag)){[IO.File]::Open($flag,'CreateNew','Write','None').Dispose()}
    }elseif(Test-Path -LiteralPath $flag){Assert-AC8NoLinks $flag;[IO.File]::Delete($flag)}
-   return [pscustomobject]@{Success=$true;Message='机体加强设置已保存，下次启动游戏生效。'}
+   return [pscustomobject]@{Success=$true;Message='携带量设置已保存，下次启动游戏生效。'}
   }
   $message='选择要启停或移除的 MOD。'
   if($Request.Action -in @('ExtraPreview','ExtraImport')){

@@ -1,3 +1,12 @@
+-- Bound this Lua producer for the lifetime of the game process.
+local emitLog=print
+local remainingLogBytes=512*1024
+local function print(message)
+    local line=tostring(message):sub(1,4096)
+    if #line+1>remainingLogBytes then return end
+    remainingLogBytes=remainingLogBytes-#line-1
+    emitLog(line)
+end
 -- HUD-green Color2: neutral white code-rendered glyphs, normalized tint #70FF90.
 -- Values stay <= 1 so Slate vertex-color clamping cannot darken the baked cyan core.
 local configuredHudColor={112,255,144}

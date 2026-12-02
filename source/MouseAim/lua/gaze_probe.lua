@@ -2,6 +2,8 @@
 local M={}
 local requested=false
 local capture,clock,started,next_sample,pawn_address
+local capturedBytes,captureFull=0,false
+local captureLimit=1024*1024
 local watched={}
 local last_heartbeat=-1
 local last_view_target
@@ -16,7 +18,12 @@ local function relevant(name)
         or s:find('playing') or s:find('playback') or s:find('state') or s:find('current')
         or s:find('blend') or s:find('sequence') or s:find('override')
 end
-local function write(s) capture:write(s,'\n') end
+local function write(s)
+    local size=#s+1
+    if capturedBytes+size>captureLimit or captureFull then captureFull=true;return end
+    assert(capture:write(s,'\n'))
+    capturedBytes=capturedBytes+size
+end
 local function stop(reason)
     if capture then write('STOP '..reason); capture:close(); capture=nil end
     watched={}; pawn_address=nil
@@ -79,8 +86,9 @@ function M.update(pawn,controller,directory)
             requested=false
             if capture then stop('manual'); print('[AC8MouseAim] Gaze capture stopped.\n'); return end
             clock=StaticFindObject('/Script/Engine.Default__GameplayStatics')
-            local path=directory..'gaze-state-'..os.date('%Y%m%d-%H%M%S')..'.txt'
-            capture=assert(io.open(path,'a'))
+            local path=directory..'gaze-state-session.txt'
+            capture=assert(io.open(path,'wb'))
+            capturedBytes,captureFull=0,false
             started=clock:GetRealTimeSeconds(pawn); next_sample=started
             last_heartbeat=-1; last_view_target=nil; watch_limit_reported=false
             pawn_address=pawn:GetAddress()
@@ -113,6 +121,7 @@ function M.update(pawn,controller,directory)
             print('[AC8MouseAim] Gaze capture started for up to 180 seconds; F6 stops.\n')
         end
         if not capture then return end
+        if captureFull then stop('size limit');print('[AC8MouseAim] Gaze capture reached 1 MiB.\n');return end
         if pawn:GetAddress()~=pawn_address then stop('aircraft changed'); return end
         local now=clock:GetRealTimeSeconds(pawn)
         if now-started>=180 then stop('180 second limit'); print('[AC8MouseAim] Gaze capture completed.\n'); return end

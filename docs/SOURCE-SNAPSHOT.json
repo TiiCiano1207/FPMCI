@@ -1,12 +1,12 @@
 {
   "source_version": "2.4.2",
-  "snapshot_date": "2026-11-19",
-  "native_sha256": "C49E0965B0841C6E9885289C111BF9F08933A54B271936A3AE16E9398919FD11",
-  "note": "1.0.1 compatibility update: exact old/new executable hashes retained; new camera vtable/update/cache/actor getter independently resolved from PE and native registration table; native camera fixtures and settings/UI tests passed. Flight laws and other payload resources unchanged. Updated-game live validation, UE4SS/FOV and missile field baselines remain pending. FPMCI 1.1.0 UI redesign only; native resources unchanged. FPMCI 1.1.2: remove diagnostics page; bound inactive backups/logs; native controller and log producers unchanged. Isolated validation only. FPMCI 1.1.3 integrates supplied AC8PropNav 2.3.9 binary, not a local native rebuild; isolated integration only. FPMCI 1.1.4: instance-only proximity fuse, no shared-table/CDO writes; eleven UI switches; full preset retired. Live detonation/damage untested. FPMCI 1.1.5: independent per-type fuse values and source-backed vanilla references. Current-game live acceptance pending. FPMCI 1.1.6: shared FOV projection, manual-focus flight and continuous camera/FOV release; native isolated and Lua validation only. FPMCI 1.1.7: bounded GUI session-lock wait and refreshed post-wait state; isolated tests only. FPMCI 1.1.8: v2.5.2-derived extra MOD management and optional flight recording. Local candidate integrates optional AC8EnhancedHUD 0.7.3; runtime testing pending. Optional chase-view cockpit HUD; in-game acceptance pending. FPMCI 1.2.0 adds enemy AI settings to the workbench sidebar and integrates third-person EEGS; live visual acceptance pending.",
+  "snapshot_date": "2026-12-02",
+  "native_sha256": "5740288A312F14B490BB05D1DB8436889F071B40DB5D62A93E18A87A3205CFED",
+  "note": "FPMCI 1.2.0 Build 26581806 compatibility update: exact executable hash and relocated native camera/HUD-ammunition/rearm signatures; native regressions, workbench build, package validation and launch preflight only. Integrated SP Weapon Customizer removed after the game update made it incompatible. Updated-game live acceptance remains pending.",
   "files": [
     {
       "path": "Backup-Retention.ps1",
-      "sha256": "7917bdf2045994de2b6e79a37c02c253023868487a19174e55d7aa1d9aaf566a"
+      "sha256": "32646d6731ecfe74ffea4780608045ace65fc0f854e2e26eabc50a83dce37e91"
     },
     {
       "path": "Check-Package.ps1",
@@ -18,31 +18,31 @@
     },
     {
       "path": "ExtraMods-Settings.ps1",
-      "sha256": "19e432fcff125f40848ac5c821f83421e3df7ea9f92f5f0e44859ab36110a2ff"
+      "sha256": "0c9fe769561aa2f181c9c4f325b1c74a6a940e3d29fa3ff6fd7a9caf05df0623"
     },
     {
       "path": "Gui-Core.ps1",
-      "sha256": "a0d39ed879fcf7790e7e635bcbd07e019ecd6f90791330b4255f18612512909d"
+      "sha256": "0a6d088e0a4391b864f67787c75a6a470322c47dcbf0e243605c1356dabb4d27"
     },
     {
       "path": "Launch-Offline.ps1",
-      "sha256": "eb0f307238949df4af17925a6b8815d286c707394aa71024c4b58c431cea14dd"
+      "sha256": "fda8aca4b97e543f1409ff4da2cc9e1deaf18ec3de8b13d57647811efd4e5108"
+    },
+    {
+      "path": "licenses/AcePilots-MIT.txt",
+      "sha256": "6946d24d065f92497b7e2c7aea2c59705c2af231b33197f079646a505a7fbc22"
     },
     {
       "path": "MouseAim-Settings.ps1",
       "sha256": "2100003dd018e237e0bcdd6b971702aef2f8d17578cab6bcfd8946d930cda585"
     },
     {
-      "path": "PowerShell-Compat.ps1",
-      "sha256": "066e272eaf8d49c7ab1a950951483979ec5aab5bd404766bb98420a21221cf9a"
+      "path": "optional-mods/AC8EnhancedHUD/config.ini",
+      "sha256": "7d94f9a862bbfdcdd07bd81082dac4422d963395df7b5f761496d7f311193fd7"
     },
     {
-      "path": "Workbench-Worker.ps1",
-      "sha256": "6115870b5f5348c681cb6133e82ee42059ab18d4ef5d398939fec106b457ae2c"
-    },
-    {
-      "path": "licenses/AcePilots-MIT.txt",
-      "sha256": "6946d24d065f92497b7e2c7aea2c59705c2af231b33197f079646a505a7fbc22"
+      "path": "optional-mods/AC8EnhancedHUD/enabled.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/bearing.lua",
@@ -57,10 +57,6 @@
       "sha256": "9669f88f6a9b5ef6a7e0f3d5d771a1bf9d779b8a1a9b8757d6d526bb965b6d54"
     },
     {
-      "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs.lua",
-      "sha256": "e0c310f1c90d31a8d3b336cdac74aa3c3d8aa93f96fda7e5d7fd18910d02702f"
-    },
-    {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs_funnel.lua",
       "sha256": "ec117780b27048a74454c8721a6c3a53f701607f9ef20eda3db98c30c6fb5af3"
     },
@@ -71,6 +67,10 @@
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs_pipper.lua",
       "sha256": "0ed99a77374819cbfdcbd3f02bd3d21415aefaef4a9a76873096a13ed559d748"
+    },
+    {
+      "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs.lua",
+      "sha256": "e0c310f1c90d31a8d3b336cdac74aa3c3d8aa93f96fda7e5d7fd18910d02702f"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/enhanced_hud.dll",
@@ -153,116 +153,32 @@
       "sha256": "0107d177f96869eeb75d68752a7dfe2405e9ad9d5b0598cf7817925eccc224fb"
     },
     {
-      "path": "optional-mods/AC8EnhancedHUD/config.ini",
-      "sha256": "7d94f9a862bbfdcdd07bd81082dac4422d963395df7b5f761496d7f311193fd7"
-    },
-    {
-      "path": "optional-mods/AC8EnhancedHUD/enabled.txt",
+      "path": "optional-mods/FPMCICarryCapacity/enabled.txt",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/ammo.lua",
-      "sha256": "14bbd773bb7e2d23b62661ee3afa480916939fe3de4646436cf3634d098b8f30"
+      "path": "optional-mods/FPMCICarryCapacity/native/fpmci_capacity.dll",
+      "sha256": "2c20297409873fd9c41a0b29093b3442c8077e4bf6782c79ac57eca3272f3213"
     },
     {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/ammo_defaults.lua",
-      "sha256": "d1db5431c33c7f1ef5b026b1c5389f90ec4c41338241f7d3ac3bc4d1999d9773"
+      "path": "optional-mods/FPMCICarryCapacity/Scripts/main.lua",
+      "sha256": "1244b5b941f510a99fd348fb444c9e23250dc98049e157a8f309c23342a34b00"
     },
     {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/array_reader.lua",
-      "sha256": "854b5d3f0fff9c0e98ba94e37e9d478786a9cce61b3d41259ec23244e632660c"
+      "path": "PowerShell-Compat.ps1",
+      "sha256": "066e272eaf8d49c7ab1a950951483979ec5aab5bd404766bb98420a21221cf9a"
     },
     {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/beginplay.lua",
-      "sha256": "9dd5dbe590607ca85ffe339be84700c9389ff45523ed9784f470316a9a596f0c"
+      "path": "source/CarryCapacity/build.cmd",
+      "sha256": "54e1ef5e98a0b3cb58f57e50b3771f3aa44877f342a1dabb16ede82e9b7e9292"
     },
     {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/build.lua",
-      "sha256": "eb1638381a6a9f2d8ab1d66f6960cc1e6b7b0e84bd2adaf21b7de415ff92f704"
+      "path": "source/CarryCapacity/capacity.cpp",
+      "sha256": "fa52c553643661dcbe27e1ecb9e719588eaecd4447436705e7587570f64fe3c0"
     },
     {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/definitions.lua",
-      "sha256": "89a511e96ab8b1837ebd613c5aafc0435ea4864afe3ff8fd0d8f7f63f7a310db"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/diagnostics.lua",
-      "sha256": "10b30bdfb8709c1a1a58452cc4dbbf209fcde40dfb2d237b5ebddf22f1c0ff0e"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/fpmci_balance.lua",
-      "sha256": "a91bb73823d1d6717d79228d216da4f349c4cd6984bf4abac342324d64728e81"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/main.lua",
-      "sha256": "bebf6906bda966230343f780eeeaac5f24ea0f3c8730357c874242422e6d6764"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/menu_plan.lua",
-      "sha256": "a5538c033cb783439c87deed4b05c44d202821ad1ec2231cc57c9cdc7e17bf69"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/menu_runtime.lua",
-      "sha256": "676e9678ca82773c9bc5968cc1618661c8c372fc4b9716121dbb262f942775fb"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/mission_mgp.lua",
-      "sha256": "d06b80063a23ec158c09f5836dfc79cae170099dffa5660ac01475b2c28566e3"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/models.lua",
-      "sha256": "a3fdb3dce047595d8e4ca0ff11e19071c91ef53d31d51ed35a0203223ec47822"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/mount_paths.lua",
-      "sha256": "18d06d7faa0d66737b261dba09c6a2c338fdf31b3fb3e0106a7de94aeb8dffe4"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/mounts.lua",
-      "sha256": "6fd8a498a943171ab028d58a80b6e96ccb783f4fc47ab6ffb49a800c40ec688e"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/ownership.lua",
-      "sha256": "1defceb019eafe6ca6f7d1bdb8f1b4071df55e3803b8840bd76cddc1b7b2a859"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/plane_ids.lua",
-      "sha256": "23f011f30054bf51b611d63865e6dd58dd10b03ec907c7c9c6b68c73eeddc087"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/pod_visual.lua",
-      "sha256": "f983535799c6578a73dc91144f9586e350a09bf24d163c21cd537dbaa0fde10e"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/preview.lua",
-      "sha256": "c3e9c1965812abab5ea8e2459e487183e78f9f2cc7429d45eebcc4704b78cbed"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/preview_assets.lua",
-      "sha256": "2ef4ef1873890640179b21cd9870a9eb48f1287ebc3c0da0618a053178f799ae"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/preview_impl.lua",
-      "sha256": "a9dc25ef6afd3683e72b5a9d1a0dfd22244341a654950c67fb2c64f445cb5d4c"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/resupply.lua",
-      "sha256": "586de039e22b0a86e2d448e8941837f7bf8afc27896c5837c440416db14f26ea"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Settings.Default.ini",
-      "sha256": "a85689de5ec70ab7abb6e28f6601997f92f8b7a7abc12c7f0ba27d163294a301"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Settings.ini",
-      "sha256": "a85689de5ec70ab7abb6e28f6601997f92f8b7a7abc12c7f0ba27d163294a301"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/enabled.txt",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/native/spwmenu_runtime.dll",
-      "sha256": "42e32e528e03b8ac5c1d1e947c9754ea2861c2baad28a9a935cff77ab13d4d1c"
+      "path": "source/CarryCapacity/capacity.h",
+      "sha256": "5eff8bc57a6fdf517dec144bca2747b49a0f9a30b20497f40aae6be8c04f8d8d"
     },
     {
       "path": "source/MouseAim/agility_tests.cpp",
@@ -347,18 +263,6 @@
     {
       "path": "source/MouseAim/hybrid_hud_tests.cpp",
       "sha256": "c0ec349d279abcde80e28c8eedd4fb3d5e9d5b442ce75566c3fda803c26ea26a"
-    },
-    {
-      "path": "source/MouseAim/include/LuaMadeSimple/Common.hpp",
-      "sha256": "8dc5f622ab43379da262f049d2e6045952d4452772012575194a4d2be2405f99"
-    },
-    {
-      "path": "source/MouseAim/include/LuaMadeSimple/LuaMadeSimple.hpp",
-      "sha256": "0d483a91b47a3b3012c8a8d1813526b1033018bcc28f5823d0adffa631cde610"
-    },
-    {
-      "path": "source/MouseAim/include/LuaMadeSimple/LuaObject.hpp",
-      "sha256": "4dc510bdb3bab76216509394e23d9fb47deaa68a15f6ec214cfc04c54337525c"
     },
     {
       "path": "source/MouseAim/include/lapi.h",
@@ -465,6 +369,18 @@
       "sha256": "fe3668187ef62817276fb2571a687d0c5e9d2874387185120b392400dd5590aa"
     },
     {
+      "path": "source/MouseAim/include/LuaMadeSimple/Common.hpp",
+      "sha256": "8dc5f622ab43379da262f049d2e6045952d4452772012575194a4d2be2405f99"
+    },
+    {
+      "path": "source/MouseAim/include/LuaMadeSimple/LuaMadeSimple.hpp",
+      "sha256": "0d483a91b47a3b3012c8a8d1813526b1033018bcc28f5823d0adffa631cde610"
+    },
+    {
+      "path": "source/MouseAim/include/LuaMadeSimple/LuaObject.hpp",
+      "sha256": "4dc510bdb3bab76216509394e23d9fb47deaa68a15f6ec214cfc04c54337525c"
+    },
+    {
       "path": "source/MouseAim/include/lundump.h",
       "sha256": "ec417be365310a5290c53df1ad3ab80c5cff234e6b49a0529869e2fe0fc6e303"
     },
@@ -490,11 +406,11 @@
     },
     {
       "path": "source/MouseAim/lua/gaze.lua",
-      "sha256": "7791ebb5efe2a20f407be389d18a648cbeabbf27eadd88b8a50d5134be78bf11"
+      "sha256": "42e3bead3846941a5c54d7e84cd1b50c090d47515511b7f5ce00b1bcca5cef10"
     },
     {
       "path": "source/MouseAim/lua/main.lua",
-      "sha256": "229fe4b8aa515b45a7ae39ea5a997f390faec497f412462cd12028fd13c731a7"
+      "sha256": "35f9100b8070d3c102b80f04f1fbaa3601d0cab0a250e50bad2c57eae02ac192"
     },
     {
       "path": "source/MouseAim/lua/make_reticles.py",
@@ -574,7 +490,7 @@
     },
     {
       "path": "source/MouseAim/src/async_diagnostics.h",
-      "sha256": "072128f1512df98e1087460f728759306ed00120e2753fbe2564dd3fd9553cf9"
+      "sha256": "5da0a30cc35941ccaa48bce2e28b5b093f00e2b2c066f3d3324cfc08fb7ca095"
     },
     {
       "path": "source/MouseAim/src/camera_probe.cpp",
@@ -589,12 +505,12 @@
       "sha256": "bd3f0d1788f196ed3699435eb35d156893bca45c9f60575d00e67c0391fc52ef"
     },
     {
-      "path": "source/MouseAim/src/capture_joint.h",
-      "sha256": "8653b520686cbd2f3dc407f8ac8acd323b10f46104ca34a7380096a645acacb3"
-    },
-    {
       "path": "source/MouseAim/src/capture_joint_tests.cpp",
       "sha256": "a83da5b1b571864ef29b71b00ee3711379847266428227fdad28f4f3c048dc6d"
+    },
+    {
+      "path": "source/MouseAim/src/capture_joint.h",
+      "sha256": "8653b520686cbd2f3dc407f8ac8acd323b10f46104ca34a7380096a645acacb3"
     },
     {
       "path": "source/MouseAim/src/capture_rate.h",
@@ -625,6 +541,10 @@
       "sha256": "f2daa434f17bf38648597fe469846eccb62d870f8de6c847c22d896706806304"
     },
     {
+      "path": "source/MouseAim/src/diagnostic_limits.h",
+      "sha256": "fbc8596b57bf17659f50ed24553fb82bca7e9a14105450630068d70a15602410"
+    },
+    {
       "path": "source/MouseAim/src/fe_control.h",
       "sha256": "35b364ab128746c482ebae3ecf4e1c8c7ca75c08cd47be36f37a9e88a185235e"
     },
@@ -634,7 +554,7 @@
     },
     {
       "path": "source/MouseAim/src/fe_runtime.h",
-      "sha256": "388aad145134bee08eb01de6b3d2a6f97e71f858993322846a224808a8ec837d"
+      "sha256": "8150a0ef273ea623f25b12016981757a020c387dacf77fcb2a83ee81ddf16ecc"
     },
     {
       "path": "source/MouseAim/src/first_person_camera.h",
@@ -701,12 +621,12 @@
       "sha256": "069fc86017552ac5d5935d91a541e2e91593fb171f1363e56774ece60cc9f59e"
     },
     {
-      "path": "source/MouseAim/src/model_control.h",
-      "sha256": "42563006143e40d7658d0045aef6df60c903ffed6539f2081d7b8d86989212d2"
-    },
-    {
       "path": "source/MouseAim/src/model_control_runtime.h",
       "sha256": "36edfc227e5e56f9b16a8fd994169e064395d69c8250e45507a3a6c0f4318c68"
+    },
+    {
+      "path": "source/MouseAim/src/model_control.h",
+      "sha256": "42563006143e40d7658d0045aef6df60c903ffed6539f2081d7b8d86989212d2"
     },
     {
       "path": "source/MouseAim/src/model_serving.h",
@@ -718,7 +638,7 @@
     },
     {
       "path": "source/MouseAim/src/native_camera.h",
-      "sha256": "b1a84abfcf32f9532e8067b9ebed70ff648351bb39c5ce8c932059b91265db97"
+      "sha256": "13ef26fed476f39c585db29a9042ccd9d7d736077c924e743327bf6912dcfcdf"
     },
     {
       "path": "source/MouseAim/src/online_assist_runtime.h",
@@ -737,24 +657,24 @@
       "sha256": "a6c33bcef1ceae333289b451e53647aa7d2bc11248ee1fc2a2461810c1715199"
     },
     {
-      "path": "source/MouseAim/src/robust_intercept.h",
-      "sha256": "36a813f3d5812de87fdda846e24d8d39f11fb2763588a2276d6683caed7da7f9"
-    },
-    {
       "path": "source/MouseAim/src/robust_intercept_tests.cpp",
       "sha256": "fffe412b7f9c9eb682d89241841cd039eaeddf4682ed3251263b4359f32f0bae"
     },
     {
-      "path": "source/MouseAim/src/runtime_settings.h",
-      "sha256": "cf53b706b28308c2ea550da582f8f8dd314fb1170008f76a7d128c5cdbcd8c97"
+      "path": "source/MouseAim/src/robust_intercept.h",
+      "sha256": "36a813f3d5812de87fdda846e24d8d39f11fb2763588a2276d6683caed7da7f9"
     },
     {
       "path": "source/MouseAim/src/runtime_settings_io.h",
       "sha256": "129f7b475bacfe400d1d393cafcd7863b9bd83072eabf4c9d04ee79e9e014be3"
     },
     {
+      "path": "source/MouseAim/src/runtime_settings.h",
+      "sha256": "cf53b706b28308c2ea550da582f8f8dd314fb1170008f76a7d128c5cdbcd8c97"
+    },
+    {
       "path": "source/MouseAim/src/shadow_recorder.h",
-      "sha256": "4d9324756359250fbf1e1ca0ccc86144509f46977bb59ec931aca567cb5784b9"
+      "sha256": "0df997a6be575b847affcb6062b7454122ef8082c1495f47ea81a410c5771140"
     },
     {
       "path": "source/MouseAim/src/shared_assist_runtime.h",
@@ -821,12 +741,12 @@
       "sha256": "983954f32f1a7e95771bc2ba3d80c992b568a5f71ea766ae6e223976367d93c1"
     },
     {
-      "path": "source/MouseAim/src/vendor/minhook/LICENSE.txt",
-      "sha256": "4f21f857550d7be854da6ea5f2da4e6775ca4e3fbb535e4f3d961c47d0bf3335"
-    },
-    {
       "path": "source/MouseAim/src/vendor/minhook/include/MinHook.h",
       "sha256": "c3608e584bd9659aebdbb4c8c82585605989193623f240552d35c43311b3d31a"
+    },
+    {
+      "path": "source/MouseAim/src/vendor/minhook/LICENSE.txt",
+      "sha256": "4f21f857550d7be854da6ea5f2da4e6775ca4e3fbb535e4f3d961c47d0bf3335"
     },
     {
       "path": "source/MouseAim/src/vendor/minhook/src/buffer.c",
@@ -910,11 +830,19 @@
     },
     {
       "path": "source/SettingsTool/AcePilots.cs",
-      "sha256": "fe8f3c2dc7518de158bf637bdb0b12006d29067b6e3797f5530a069cd9b9cb36"
+      "sha256": "d8e18947eb1b241236f1efc4cbc188a353bb61a5e9d07c033808e84b41667fa9"
     },
     {
       "path": "source/SettingsTool/App.cs",
-      "sha256": "69ee47198ad1a7660433f7610632bcdee25e559c46f787374128bfb233c5a99a"
+      "sha256": "978956fb0bf15cadfd26ac91ddc6bc6156b5424f04e1f022577a6e51e0ba73df"
+    },
+    {
+      "path": "source/SettingsTool/app.ico",
+      "sha256": "b5222f87ac4a7104e2b0171d3a1ce0a9bd91f21f14dd3223a91c31ddb1042488"
+    },
+    {
+      "path": "source/SettingsTool/app.manifest",
+      "sha256": "2f7fbbe0f3d9a1ea06a45b2f8bfdbbc965c07964b6b9e4bfe0d0beeb97e99d95"
     },
     {
       "path": "source/SettingsTool/AssemblyInfo.cs",
@@ -923,6 +851,10 @@
     {
       "path": "source/SettingsTool/Bootstrap.xaml",
       "sha256": "362814c20aca655783c5f5c92eb6ac15deb85f612530cb282b69150b1f690242"
+    },
+    {
+      "path": "source/SettingsTool/build.ps1",
+      "sha256": "c45de8bd7a2bc148bcf7b2c938422f98ed348b8c3eae7be37926a0ed31cf19ed"
     },
     {
       "path": "source/SettingsTool/Bundle.cs",
@@ -946,7 +878,11 @@
     },
     {
       "path": "source/SettingsTool/Operations.cs",
-      "sha256": "2cf7a1d35f5be6a67d90f4809909867b46038a9ef650f41b71d56d2a0eebbf9a"
+      "sha256": "77ffde10fcb4994845110ec0042c0e1a6981aa3875120c8c097e90f38f76420f"
+    },
+    {
+      "path": "source/SettingsTool/pack_bundle.py",
+      "sha256": "b7524db7ad6fda30c80c64ef235cdc0e35e40c913458572a557151ba90f85020"
     },
     {
       "path": "source/SettingsTool/Runtime-Settings.ps1",
@@ -961,6 +897,10 @@
       "sha256": "e441ebc106667e57299e9d8ff1342f2c0cb6109d07e45283688faa9ee3a15a76"
     },
     {
+      "path": "source/SettingsTool/stage_external.py",
+      "sha256": "95ecf200418689e97fa68cd8a875641727638efde9d6a6314184f0b87428c0e8"
+    },
+    {
       "path": "source/SettingsTool/Update-Resources.cmd",
       "sha256": "a817f17bb1a905c7f9591a377d1064e5e34a35a29811d4ec618ad5c4d094c0fe"
     },
@@ -970,7 +910,7 @@
     },
     {
       "path": "source/SettingsTool/Workbench-Worker.ps1",
-      "sha256": "6115870b5f5348c681cb6133e82ee42059ab18d4ef5d398939fec106b457ae2c"
+      "sha256": "06fbc878a391d9abe1d0adff1318fa58431bb4db54ee9b6c62f6815596c2a47d"
     },
     {
       "path": "source/SettingsTool/WorkbenchTest.cs",
@@ -981,32 +921,12 @@
       "sha256": "69275758593e412e3a38acecc89fe08501bf65868f9b53cf3bf188d023c8a732"
     },
     {
-      "path": "source/SettingsTool/app.ico",
-      "sha256": "b5222f87ac4a7104e2b0171d3a1ce0a9bd91f21f14dd3223a91c31ddb1042488"
-    },
-    {
-      "path": "source/SettingsTool/app.manifest",
-      "sha256": "2f7fbbe0f3d9a1ea06a45b2f8bfdbbc965c07964b6b9e4bfe0d0beeb97e99d95"
-    },
-    {
-      "path": "source/SettingsTool/build.ps1",
-      "sha256": "c45de8bd7a2bc148bcf7b2c938422f98ed348b8c3eae7be37926a0ed31cf19ed"
-    },
-    {
-      "path": "source/SettingsTool/pack_bundle.py",
-      "sha256": "b7524db7ad6fda30c80c64ef235cdc0e35e40c913458572a557151ba90f85020"
-    },
-    {
-      "path": "source/SettingsTool/stage_external.py",
-      "sha256": "afb2368e435137d38b8e0537003838a4ecd9fa9ac453c1dea398b72f799d5e59"
-    },
-    {
       "path": "source/SourceInit/Scripts/fuse/core.lua",
-      "sha256": "8596a24c96df0290fec75b1f118e08c4dabbf1ca3d0747f8fc1aad174f6ddae5"
+      "sha256": "9e62642bad0a0009da441991d8c3156550dfeefd4c114b603533f294c7cf9d03"
     },
     {
       "path": "source/SourceInit/Scripts/fuse/main.lua",
-      "sha256": "9cb2be6195fb041464942e5c8a69a425b70ff19e57f9fa42cff22d654d7e9558"
+      "sha256": "3223cf8fe00349f59a3177001c3915a293bd831d954f088518d81102051245d1"
     },
     {
       "path": "source/SourceInit/Scripts/fuse/settings.lua",
@@ -1025,16 +945,20 @@
       "sha256": "b3183065cfab142bc57841b76bf230bdcbcabcb3e8dadab96f507ffb262b976c"
     },
     {
-      "path": "ue4ss-mods/AcePilotsMod/Scripts/main.lua",
-      "sha256": "54ce48b9fd524dbd88b2abea477512b4628f30f236cbb4a91debb9b54a400110"
-    },
-    {
       "path": "ue4ss-mods/AcePilotsMod/acepilots_hook-26002268.dll",
       "sha256": "fc31be8f32ed99f93d457b528fb9699ad741d14444be178ddb5fee763a997cf6"
     },
     {
       "path": "ue4ss-mods/AcePilotsMod/acepilots_hook.dll",
       "sha256": "321e3c9b682e46f0df18f173f846940a088f337ad970d42a4f9640349424c13f"
+    },
+    {
+      "path": "ue4ss-mods/AcePilotsMod/Scripts/main.lua",
+      "sha256": "c6c06b557b146a1a9f38cd8f2114f5a49d71c10377c52475610f4e3e0df37b1e"
+    },
+    {
+      "path": "Workbench-Worker.ps1",
+      "sha256": "5ed347b12ff4c21817bb621a26527d3c56dc29e8c76781e50a91c6900e9f2735"
     }
   ]
 }

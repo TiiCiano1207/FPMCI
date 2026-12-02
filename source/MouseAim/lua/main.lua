@@ -1,3 +1,12 @@
+-- Bound this Lua producer for the lifetime of the game process.
+local emitLog=print
+local remainingLogBytes=512*1024
+local function print(message)
+    local line=tostring(message):sub(1,4096)
+    if #line+1>remainingLogBytes then return end
+    remainingLogBytes=remainingLogBytes-#line-1
+    emitLog(line)
+end
 -- 0.2.30: game-thread numeric bridge; no realtime files or named pipes.
 local directory = assert(debug.getinfo(1, "S").source:sub(2):match("^(.*[/\\])"))
 local aim_camera = dofile(directory .. "camera.lua")

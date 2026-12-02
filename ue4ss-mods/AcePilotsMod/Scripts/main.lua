@@ -52,12 +52,17 @@ local last_spread, next_spread = nil, 0
 -- Faction values seen on units whose name marks them as allied; any unit of such a faction is an ally.
 local ally_factions = {}
 
+local logBytes = 0
 local function log(fmt, ...)
-    local line = string.format(fmt, ...)
+    local line = string.format(fmt, ...):sub(1,2048)
+    local record = os.date("%H:%M:%S ") .. line .. "\n"
+    if logBytes + #record > 1024*1024 then return end
+    logBytes = logBytes + #record
     print("[王牌飞行员] " .. line .. "\n")
-    local f = io.open(LOG_PATH, "a")
+    local f = io.open(LOG_PATH, "ab")
     if f then
-        f:write(os.date("%H:%M:%S "), line, "\n")
+        local size = f:seek("end")
+        if size and size + #record <= 2*1024*1024 then f:write(record) end
         f:close()
     end
 end

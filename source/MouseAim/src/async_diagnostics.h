@@ -1,4 +1,5 @@
 #pragma once
+#include "diagnostic_limits.h"
 
 std::atomic<bool> perf_enabled{false};
 std::atomic<bool> perf_flush{false};
@@ -48,21 +49,35 @@ void log_line(const char* format, ...) {
 
 void write_log_record(const LogRecord& record) {
     // This function is called ONLY by the background logger.
+    static unsigned long bytes=0;
+    static int index=0;
+    static bool unavailable=false;
+    if(unavailable) return;
+    char line[1200]{};
+    const int length=snprintf(line,sizeof(line),"%llu %s\r\n",record.tick,record.message);
+    if(length<=0 || static_cast<size_t>(length)>=sizeof(line)) return;
+    if(journal!=INVALID_HANDLE_VALUE && bytes+length>diagnostic_limits::text_part_bytes){
+        CloseHandle(journal);
+        journal=INVALID_HANDLE_VALUE;
+    }
     if(journal==INVALID_HANDLE_VALUE) {
         wchar_t folder[MAX_PATH]{},path[MAX_PATH]{};
         swprintf_s(folder,L"%s\\..\\Logs",module_folder);
         CreateDirectoryW(folder,nullptr);
-        for(int index=1;index<10000;++index) {
-            swprintf_s(path,L"%s\\MouseAim-%05d.log",folder,index);
-            journal=CreateFileW(path,GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
-            if(journal!=INVALID_HANDLE_VALUE || GetLastError()!=ERROR_FILE_EXISTS) break;
-        }
+        index=index%2+1;
+        bytes=0;
+        swprintf_s(path,L"%s\\MouseAim-%05d.log",folder,index);
+        journal=CreateFileW(path,GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
+        if(journal==INVALID_HANDLE_VALUE){unavailable=true;return;}
     }
-    if(journal!=INVALID_HANDLE_VALUE) {
-        char line[1200]{}; DWORD written=0;
-        const int length=snprintf(line,sizeof(line),"%llu %s\r\n",record.tick,record.message);
-        WriteFile(journal,line,static_cast<DWORD>(length),&written,nullptr);
+    DWORD written=0;
+    if(!WriteFile(journal,line,static_cast<DWORD>(length),&written,nullptr) || written!=static_cast<DWORD>(length)){
+        CloseHandle(journal);
+        journal=INVALID_HANDLE_VALUE;
+        unavailable=true;
+        return;
     }
+    bytes+=written;
 }
 void report_counter(const char* name,PerfCounter& c,bool emit) {
     const auto n=c.count.exchange(0),total=c.total_us.exchange(0),peak=c.max_us.exchange(0);

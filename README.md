@@ -37,6 +37,8 @@ Download the full release ZIP, extract it outside the game directory, run **AC8W
 - **附加 MOD 可导入并调整顺序。** 在「模组管理」中导入 ZIP 或文件夹、启停或移到备份。拖动列表行或使用「上移」「下移」后，已启用的 MOD 会在下次启动时按列表从上到下加载。
 - **保存设置后停留在原位置。** 点击「保存设置」后保留当前页面的滚动位置。「安装说明」放在「开始游戏」旁边，方便边配置边查阅。
 - **飞行记录可按需开启。** 「常用设置」中的「保存飞行记录」默认关闭。开启后，下次启动会保存 FE 和 Shadow 的 CSV 飞行数据。
+- **适配游戏 Build 26581806。** 更新原生镜头、HUD 弹量和补给相关定位，并保留 Build 25201480、26002268 的启动校验。
+- **调整机体加强页面。** 移除新版本中已经失效的特殊武器挂载整合；保留玩家热焰弹 ×2、特殊武器总弹量 ×1.5 的「增加携带量」开关，以及比例引导和近炸设置。
 
 This release includes the changes since public version 1.1.7.
 
@@ -47,6 +49,8 @@ This release includes the changes since public version 1.1.7.
 - **Additional mods can be imported and reordered.** Import a ZIP or folder, toggle mods, or move them to backup. Drag rows or use Move Up and Move Down. Enabled mods load from top to bottom on the next launch.
 - **Saving settings keeps your scroll position.** Save Settings leaves the page at the same position. The installation guide is available next to Start Game.
 - **Flight recording is optional.** Save Flight Records is off by default. Enable it to save FE and Shadow flight data as CSV files on the next launch.
+- **Game Build 26581806 is supported.** Native camera, HUD-ammunition and rearm locations were updated while startup validation for Builds 25201480 and 26002268 remains available.
+- **Aircraft Enhancement was revised.** The special-weapon loadout integration that became incompatible with the updated game was removed. The player flare ×2 / special-weapon ammo ×1.5 toggle, proportional guidance and proximity-fuse controls remain.
 
 安装、加载顺序与配置细节见 [完整更新说明 / Full release notes](CHANGELOG-1.2.0.md)。
 

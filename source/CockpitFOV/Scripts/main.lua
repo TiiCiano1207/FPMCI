@@ -1,3 +1,12 @@
+-- Bound this Lua producer for the lifetime of the game process.
+local emitLog=print
+local remainingLogBytes=256*1024
+local function print(message)
+    local line=tostring(message):sub(1,4096)
+    if #line+1>remainingLogBytes then return end
+    remainingLogBytes=remainingLogBytes-#line-1
+    emitLog(line)
+end
 -- Independent cockpit, HUD and external-camera profiles.
 -- Edit FOV.ini and restart to apply; 0 releases the game's original dynamic FOV.
 local prefix = "[AC8FOV] "

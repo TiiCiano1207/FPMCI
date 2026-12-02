@@ -87,7 +87,14 @@ function Show-AC8Problem($Failure,[string]$PackageRoot,[string]$Stage='操作') 
  try{
   $folder=Join-Path $PackageRoot 'diagnostics';New-Item -ItemType Directory -Path $folder -Force | Out-Null
   $log=Join-Path $folder ((Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[guid]::NewGuid().ToString('N')+'.txt')
-  @("Stage: $Stage",$Failure.ToString(),$Failure.ScriptStackTrace) | Set-Content -LiteralPath $log -Encoding UTF8
+  $detail=@("Stage: $Stage",$Failure.ToString(),$Failure.ScriptStackTrace) -join [Environment]::NewLine
+  if($detail.Length -gt 16384){$detail=$detail.Substring(0,16384)}
+  [IO.File]::WriteAllText($log,$detail,[Text.UTF8Encoding]::new($false))
+  foreach($old in Get-ChildItem -LiteralPath $folder -File | Where-Object {
+   $_.Name -match '^\d{8}-\d{6}-[a-f0-9]{32}\.txt$' -and !$_.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)
+  } | Sort-Object LastWriteTimeUtc -Descending | Select-Object -Skip 12){
+   if($old.FullName -ne $log){$old.Delete()}
+  }
   Write-Host "诊断文件：$log"
  }catch{Write-Host '诊断文件无法保存，请保留当前窗口截图。'}
 }
@@ -114,7 +121,18 @@ function Invoke-AC8OptionalAnalysis([string]$PackageRoot,[string]$Session) {
   $probe=@(& $python.Source -E -B -c 'import numpy' 2>&1)
   if($LASTEXITCODE -ne 0){Write-Host '已跳过可选分析：当前 Python 缺少可用的 NumPy。原始数据已保留，不影响游戏和清理。';return}
   $log=Join-Path $Session 'analysis-output.txt'
-  & $python.Source -E -B -X utf8 (Join-Path $PackageRoot 'tools/analyze_experiment.py') --session $Session *> $log
+  $writer=[IO.File]::Create($log)
+  $utf8=[Text.UTF8Encoding]::new($false)
+  try{
+   & $python.Source -E -B -X utf8 (Join-Path $PackageRoot 'tools/analyze_experiment.py') --session $Session *>&1 | ForEach-Object {
+    if($writer.Position -lt 256KB){
+     $line=[string]$_
+     if($line.Length -gt 8192){$line=$line.Substring(0,8192)}
+     $bytes=$utf8.GetBytes($line+[Environment]::NewLine)
+     if($writer.Position+$bytes.Length -le 256KB){$writer.Write($bytes,0,$bytes.Length)}
+    }
+   }
+  }finally{$writer.Dispose()}
   if($LASTEXITCODE -ne 0){Write-Host "可选分析未完成，详细信息：$log"}else{Write-Host "分析报告已保存：$Session"}
  }catch{Write-Host '可选分析暂不可用，原始数据已保留。'}
 }

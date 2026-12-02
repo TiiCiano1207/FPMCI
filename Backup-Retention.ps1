@@ -136,8 +136,46 @@ function Save-AC8RetentionSummary([string]$PackageRoot,[string]$Category,$Paths,
  Write-AC8Json @($history | Select-Object -Last 20) $historyPath
 }
 
-# Retention only: producers and active session files are deliberately unchanged.
-# The budget is shared by all known inactive log/CSV copies, including archives.
+function Get-AC8LogFileLimit([string]$Name) {
+ if($Name -in @('operation.log','analysis-output.txt')){return 256KB}
+ if($Name -match '^\d{8}-\d{6}-[a-f0-9]{32}\.txt$'){return 64KB}
+ if($Name -match '\.(csv|jsonl|ndjson)(\.(previous|old|bak|\d+))?$'){return 4MB}
+ if($Name -match '\.log(\.(previous|old|bak|\d+))?$|^gaze-state-.*\.txt$|\.dmp$'){return 2MB}
+ return 0
+}
+
+# Keep complete recent records. A shortened CSV retains its column header.
+function Copy-AC8LogTail([string]$Source,[string]$Destination,[int]$Limit) {
+ $inputFile=[IO.File]::OpenRead($Source)
+ try {
+  $header=$null;$headerLength=0
+  if([IO.Path]::GetFileName($Source) -match '\.csv(\.|$)'){
+   $header=New-Object byte[] ([Math]::Min(32KB,$Limit))
+   $read=$inputFile.Read($header,0,$header.Length)
+   $first=[Array]::IndexOf($header,[byte]10,0,$read)
+   if($first -ge 0){$headerLength=$first+1}
+  }
+  $buffer=New-Object byte[] ($Limit-$headerLength)
+  [void]$inputFile.Seek(-$buffer.Length,[IO.SeekOrigin]::End)
+  $read=$inputFile.Read($buffer,0,$buffer.Length)
+  $start=$inputFile.Length-$buffer.Length
+  # If the retained byte range starts inside a record, discard that record.
+  [void]$inputFile.Seek($start-1,[IO.SeekOrigin]::Begin)
+  $offset=0
+  if($inputFile.ReadByte() -ne 10){
+   $boundary=[Array]::IndexOf($buffer,[byte]10,0,$read)
+   $offset=if($boundary -lt 0){$read}else{$boundary+1}
+  }
+  $outputFile=[IO.File]::Open($Destination,'Create','Write','None')
+  try{
+   if($headerLength){$outputFile.Write($header,0,$headerLength)}
+   $outputFile.Write($buffer,$offset,$read-$offset)
+  }finally{$outputFile.Dispose()}
+ }finally{$inputFile.Dispose()}
+ [IO.File]::SetLastWriteTimeUtc($Destination,[IO.File]::GetLastWriteTimeUtc($Source))
+}
+
+# The budget is shared by all known inactive diagnostic copies, including archives.
 function Invoke-AC8LogRetention([string]$PackageRoot,$Groups,[long]$MaxBytes=16MB,[switch]$Preview) {
  $payload=Join-Path $PackageRoot 'payload'
  if(Test-Path -LiteralPath $payload){
@@ -151,13 +189,34 @@ function Invoke-AC8LogRetention([string]$PackageRoot,$Groups,[long]$MaxBytes=16M
   if($group.Category -notin @('normal','abnormal','diagnostics')){continue}
   foreach($path in $group.Paths){
    Get-ChildItem -LiteralPath $path -File -Recurse -Force | Where-Object {
-    $group.Category -eq 'diagnostics' -or $_.Extension -in @('.log','.csv','.jsonl','.dmp') -or $_.Name -like 'gaze-state-*.txt'
+    $group.Category -eq 'diagnostics' -or (Get-AC8LogFileLimit $_.Name) -gt 0
    }
   }
  })
  [long]$used=0
  foreach($file in $files | Sort-Object @{Expression='LastWriteTimeUtc';Descending=$true},FullName){
-  if($used+$file.Length -le $budget){$used+=$file.Length;continue}
+  $limit=Get-AC8LogFileLimit $file.Name
+  $large=$limit -gt 0 -and $file.Length -gt $limit
+  $length=if($large){$limit}else{$file.Length}
+  if($used+$length -le $budget -and (!$large -or $file.Extension -ne '.dmp')){
+   $used+=$length
+   if(!$large){continue}
+   if($Preview){Write-Output $file.FullName;continue}
+   Assert-AC8NoLinks $file.FullName
+   $temp=$file.FullName+'.cap-'+[guid]::NewGuid().ToString('N')
+   $old=$temp+'.old'
+   $wasReadOnly=$file.IsReadOnly
+   try{
+    Copy-AC8LogTail $file.FullName $temp $limit
+    if($wasReadOnly){$file.IsReadOnly=$false}
+    [IO.File]::Replace($temp,$file.FullName,$old)
+    Write-Host ('Trimmed MOD log to its latest records: '+$file.FullName)
+   }finally{
+    [IO.File]::Delete($temp);[IO.File]::Delete($old)
+    if($wasReadOnly){(Get-Item -LiteralPath $file.FullName).IsReadOnly=$true}
+   }
+   continue
+  }
   Assert-AC8NoLinks $file.FullName
   if($Preview){Write-Output $file.FullName;continue}
   $logFile=if($file.Extension -in @('.log','.txt')){$file.FullName}else{''}

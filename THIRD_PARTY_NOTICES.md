@@ -52,8 +52,6 @@ ExtraMods-Settings.ps1 is adapted from [CreeperUX/AC8-Integrated-Mod v2.5.2](htt
 
 Enhanced Cockpit HUD 0.7.3 by neuclyd. FPMCI adapts the supplied module for the workbench and third-person EEGS. Upstream: https://www.nexusmods.com/acecombat8wingsoftheve/mods/198 .
 
-SP Weapon Customizer 2.6 by Lenkov (lenkov7410). FPMCI adaptation of the supplied 2.6 files for offline single-player use. Upstream: https://www.nexusmods.com/acecombat8wingsoftheve/mods/57 . Related reference: Hangar Weapon Model Fix by buyx1412.
-
 ## Ace Pilots 0.1.0
 
 [Ace Pilots](https://www.nexusmods.com/acecombat8wingsoftheve/mods/40) is by Mike-0000 (michael319, Nexus upload by 0Mike), copyright 2026 Mike-0000, under the MIT license. The copyright and permission notice is included at licenses/AcePilots-MIT.txt. The bundled UE4SS runtime retains its own MIT notice. The original project credits 4598llj and *FOV Change* for the offline launch method.

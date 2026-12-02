@@ -113,6 +113,10 @@ Set-Content (Join-Path $PSScriptRoot 'started.txt') $PID
 Write-Host 'worker-output-visible'
 Write-Error 'worker-error-visible' -ErrorAction Continue
 Start-Sleep -Seconds 4
+foreach($i in 1..140){
+ Write-Host ('x'*8192)
+ Write-Error ('y'*8192) -ErrorAction Continue
+}
 Set-Content (Join-Path $PSScriptRoot 'finished.txt') 'finished'
 Write-Host 'worker-finished-visible'
 '@
@@ -128,7 +132,11 @@ Stop-Process -Id $front.Id
 $deadline=[DateTime]::UtcNow.AddSeconds(10)
 while(!(Test-Path (Join-Path $f 'finished.txt')) -and [DateTime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
 Check (Test-Path (Join-Path $f 'finished.txt')) 'Worker died with console'
-Write-Host 'PASS live stdout/stderr forwarding and detached monitor survives frontend termination'
+foreach($file in Get-ChildItem -LiteralPath (Join-Path $f 'diagnostics') -Filter '*.log'){
+ Check ($file.Length -le 1MB) 'Session monitor log exceeded 1 MiB'
+ Check ((Get-Content -LiteralPath $file.FullName -Tail 1) -match 'Log size limit reached') 'Session monitor log did not reach its cap'
+}
+Write-Host 'PASS live stdout/stderr, both stream caps and detached monitor survives frontend termination'
 
 # A second process owns the same mutex. Maintenance must refuse to touch data.
 $f=Join-Path $testRoot 'lock';New-Item -ItemType Directory -Path $f | Out-Null

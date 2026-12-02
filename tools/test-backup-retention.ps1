@@ -139,6 +139,33 @@ Check ((Get-Item (Join-Path $active 'active.csv')).Length -eq 6MB) 'Active recor
 Check (@(Invoke-AC8BackupRetention $f -Preview).Count -eq 0) 'Shared log cleanup not idempotent'
 Write-Host 'PASS shared log budget across snapshots, MOD-size ceiling, preserved session data and active exclusion'
 
+$f=Fixture 'per-file-cap'
+$s=Session $f 1 complete 16 -NoArchive
+$textLog=Join-Path $s 'native-menu.log.previous'
+$csv=Join-Path $s 'flight.csv'
+$analysis=Join-Path $s 'analysis-output.txt'
+$data=('A'*1020)+"`r`n"
+[IO.File]::WriteAllText($textLog,('old-first-line'+"`n"+($data*2600)+'newest-log-marker'+"`n"))
+[IO.File]::WriteAllText($csv,("name,number`n"+($data*4400)+"last-row,1`n"))
+[IO.File]::WriteAllText($analysis,(($data*300)+"latest-analysis`n"))
+New-Item -ItemType HardLink -Path (Join-Path $s 'separate.bin') -Target $textLog | Out-Null
+(Get-Item -LiteralPath $textLog).IsReadOnly=$true
+$oldHash=(Get-FileHash -LiteralPath $textLog).Hash
+$preview=@(Invoke-AC8BackupRetention $f -Preview)
+Check ($preview.Count -eq 3) 'Per-file limits missing from preview'
+Check ((Get-FileHash -LiteralPath $textLog).Hash -eq $oldHash) 'Preview modified a log'
+Invoke-AC8BackupRetention $f
+Check ((Get-Item -LiteralPath $textLog).Length -le 2MB) 'Rotated file exceeded text cap'
+Check ((Get-Content -LiteralPath $textLog -Tail 1) -eq 'newest-log-marker') 'Newest text record lost'
+Check ((Get-Content -LiteralPath $csv -TotalCount 1) -eq 'name,number') 'CSV header lost'
+Check ((Get-Content -LiteralPath $csv -Tail 1) -eq 'last-row,1') 'Newest CSV row lost'
+Check ((Get-Item -LiteralPath $csv).Length -le 4MB) 'CSV exceeded cap'
+Check ((Get-Item -LiteralPath $analysis).Length -le 256KB) 'Analysis log exceeded cap'
+Check ((Get-FileHash -LiteralPath (Join-Path $s 'separate.bin')).Hash -eq $oldHash) 'Trimming wrote through an archive hard link'
+Check ((Get-Item -LiteralPath (Join-Path $s 'separate.bin')).IsReadOnly) 'Hard-link protection lost'
+Check (@(Invoke-AC8BackupRetention $f -Preview).Count -eq 0) 'Per-file cleanup not idempotent'
+Write-Host 'PASS per-file limits, retained log tail, intact CSV header and separate hard-link content'
+
 $f=Fixture 'junction'
 $outside=Fixture 'outside';Set-Content (Join-Path $outside 'untouched.txt') 'external'
 $sessions=Join-Path $f 'sessions';New-Item -ItemType Directory -Path $sessions | Out-Null

@@ -4,6 +4,7 @@
 // AceCombat8.exe; every read is guarded and validated, and any failure falls back to WAR (v11).
 #include "fe_control.h"
 #include "manual_takeover.h"
+#include "diagnostic_limits.h"
 #include <share.h>
 
 namespace fe_runtime {
@@ -80,15 +81,15 @@ inline void invalidate(){std::lock_guard<std::mutex> l(goal_mutex);goal.valid=fa
 struct Record {uint64_t t;int mode;float dt,speed;float goal[3],bank_r,bank_u,ff[2];double S[3],R[3],stick[3],Sout[3],err[3],stop[3];float angle,calib_p,calib_b,aim_speed,aim_still;};
 inline std::mutex trace_mutex;inline std::array<Record,4096> trace_queue;inline size_t trace_head=0,trace_size=0;
 inline std::atomic<uint64_t> trace_dropped{0};inline FILE* trace_file=nullptr;inline bool trace_failed=false;inline uint64_t trace_rows=0;
-inline std::atomic<bool> trace_enabled{false};
+inline std::atomic<bool> trace_enabled{false},trace_full{false};
 inline void trace_push(const Record& r){
- if(!trace_enabled.load())return;
+ if(!trace_enabled.load()||trace_full.load())return;
  std::unique_lock<std::mutex> lock(trace_mutex,std::try_to_lock);
  if(!lock.owns_lock()||trace_size==trace_queue.size()){++trace_dropped;return;}
  trace_queue[(trace_head+trace_size)%trace_queue.size()]=r;++trace_size;
 }
 inline void trace_drain(const wchar_t* module_folder){
- if(trace_failed)return;
+ if(trace_failed||trace_full.load())return;
  std::array<Record,256> batch;size_t count=0;
  {std::unique_lock<std::mutex> lock(trace_mutex,std::try_to_lock);if(!lock.owns_lock())return;
   count=std::min(batch.size(),trace_size);
@@ -102,6 +103,10 @@ inline void trace_drain(const wchar_t* module_folder){
   fputs("t_us,mode,dt,speed,goal_f,goal_r,goal_u,bank_r,bank_u,ff_pitch,ff_yaw,S_p,S_y,S_r,R_p,R_y,R_r,u_p,u_y,u_r,Sout_p,Sout_y,Sout_r,e_p,e_y,e_r,stop_p,stop_y,stop_r,angle,calib_pitch,calib_bank,aim_speed,aim_still\n",trace_file);
  }
  for(size_t i=0;i<count&&trace_rows<900000;++i,++trace_rows){const auto& r=batch[i];
+  // Reserve more than a complete 33-column row, including the Windows newline.
+  if(!diagnostic_limits::csv_has_room(trace_file,2048)){
+   fclose(trace_file);trace_file=nullptr;trace_full=true;return;
+  }
   fprintf(trace_file,"%llu,%d,%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.7g,%.7g,%.7g,%.7g,%.7g,%.7g,%.6g,%.6g,%.6g,%.7g,%.7g,%.7g,%.6g,%.6g,%.6g,%.6g,%.6g,%.6g,%.5g,%.4g,%.4g,%.4g,%.4g\n",
    (unsigned long long)r.t,r.mode,r.dt,r.speed,r.goal[0],r.goal[1],r.goal[2],r.bank_r,r.bank_u,r.ff[0],r.ff[1],r.S[0],r.S[1],r.S[2],r.R[0],r.R[1],r.R[2],
    r.stick[0],r.stick[1],r.stick[2],r.Sout[0],r.Sout[1],r.Sout[2],r.err[0],r.err[1],r.err[2],r.stop[0],r.stop[1],r.stop[2],r.angle,r.calib_p,r.calib_b,r.aim_speed,r.aim_still);}

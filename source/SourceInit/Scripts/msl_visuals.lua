@@ -1,3 +1,12 @@
+-- Bound this Lua producer for the lifetime of the game process.
+local emitLog=print
+local remainingLogBytes=512*1024
+local function print(message)
+    local line=tostring(message):sub(1,4096)
+    if #line+1>remainingLogBytes then return end
+    remainingLogBytes=remainingLogBytes-#line-1
+    emitLog(line)
+end
 -- Player MSL cosmetics only. No class swaps, CDO changes, performance writes,
 -- global actor enumeration or persistent scene-actor handles. A bounded reference
 -- check watches only the local mounted MSL cache; unchanged meshes incur no writes.

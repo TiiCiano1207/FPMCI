@@ -73,19 +73,20 @@ namespace AC8Settings {
  }
  public sealed partial class SettingsWindow {
   void GuidancePage(){
-   Section("特殊武器挂载","战斗机再平衡。各个机体SP武器增加，多功能战机体额外加强");
-   bool balance=File.Exists(Path.Combine(store.Root,"multirole-balance.enabled"));
-   var balanceRow=Row("启用机体加强","下次启动游戏生效。");
-   var balanceSwitch=new CheckBox{IsChecked=balance,Content=balance?"已开启":"已关闭",VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right};
-   Grid.SetColumn(balanceSwitch,1);balanceRow.Children.Add(balanceSwitch);
-   balanceSwitch.Click+=(sender,args)=>{
+   bool capacityEnabled=File.Exists(Path.Combine(store.Root,"carry-capacity-probe.enabled"));
+   Section("携带量","调整玩家机体的热焰弹和特殊武器携带量。");
+   var capacityRow=Row("增加携带量","玩家热焰弹 ×2，特殊武器总弹量 ×1.5，下次启动生效。");
+   var capacitySwitch=new CheckBox{IsChecked=capacityEnabled,Content=capacityEnabled?"已开启":"已关闭",VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right};
+   AutomationProperties.SetName(capacitySwitch,"增加携带量");
+   Grid.SetColumn(capacitySwitch,1);capacityRow.Children.Add(capacitySwitch);
+   capacitySwitch.Click+=(sender,args)=>{
     try{
-     bool wanted=balanceSwitch.IsChecked==true;
-     var result=Operations.Run(new OperationRequest{Root=store.Root,Action=wanted?"BalanceEnable":"BalanceDisable"},null);
+     bool wanted=capacitySwitch.IsChecked==true;
+     var result=Operations.Run(new OperationRequest{Root=store.Root,Action=wanted?"CarryCapacityEnable":"CarryCapacityDisable"},null);
      if(!result.Success)throw new IOException(result.Message);
-     balance=wanted;SetStatus(result.Message);
-    }catch(Exception ex){balanceSwitch.IsChecked=balance;SetStatus(ex.Message,true);}
-    balanceSwitch.Content=balance?"已开启":"已关闭";
+     capacityEnabled=wanted;SetStatus(result.Message);
+    }catch(Exception ex){capacitySwitch.IsChecked=capacityEnabled;SetStatus(ex.Message,true);}
+    capacitySwitch.Content=capacityEnabled?"已开启":"已关闭";
    };
 
    if(missileMode=="none")Note("当前为仅鼠标飞控：可以保存导弹设置，下次启用导弹模块时应用。");

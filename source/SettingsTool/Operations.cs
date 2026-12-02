@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 using System.Threading;
 namespace AC8Settings {
@@ -32,6 +34,21 @@ namespace AC8Settings {
   public string[] GameCandidates,SteamCandidates;
  }
  public static class Operations {
+  const int LogBytes=256*1024;
+  static readonly Encoding LogEncoding=new UTF8Encoding(false);
+  static readonly Regex OperationFolder=new Regex(@"^workbench-\d{8}-\d{6}-[a-f0-9]{8}$");
+  static void PruneOperationLogs(string folder){
+   try{
+    var parent=new DirectoryInfo(folder).Parent;
+    if((parent.Attributes&FileAttributes.ReparsePoint)!=0)return;
+    var old=parent.EnumerateDirectories("workbench-*")
+     .Where(x=>OperationFolder.IsMatch(x.Name)&&(x.Attributes&FileAttributes.ReparsePoint)==0)
+     .Select(x=>new FileInfo(Path.Combine(x.FullName,"operation.log")))
+     .Where(x=>x.Exists&&(x.Attributes&FileAttributes.ReparsePoint)==0)
+     .OrderByDescending(x=>x.LastWriteTimeUtc).Skip(12);
+    foreach(var file in old)if(file.DirectoryName!=folder)file.Delete();
+   }catch(IOException){}catch(UnauthorizedAccessException){}
+  }
   public static string Quote(string arg){
    if(arg==null)return "\"\"";
    var b=new StringBuilder("\"");int slashes=0;
@@ -48,12 +65,22 @@ namespace AC8Settings {
    var start=new ProcessStartInfo(ps,"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "+Quote(Path.Combine(r.Root,"Workbench-Worker.ps1"))+" -Request "+Quote(request)+" -Response "+Quote(response));
    start.UseShellExecute=false;start.CreateNoWindow=true;start.WindowStyle=ProcessWindowStyle.Hidden;
    start.RedirectStandardOutput=true;start.RedirectStandardError=true;start.StandardOutputEncoding=Encoding.UTF8;start.StandardErrorEncoding=Encoding.UTF8;
-   var log=new StringBuilder();object gate=new object();
-   Action<string> line=s=>{if(s==null)return;lock(gate){log.AppendLine(s);}if(output!=null)output(s);};
+   var log=new Queue<byte[]>();int bytes=0;object gate=new object();
+   Action<string> line=s=>{
+    if(s==null)return;
+    var entry=LogEncoding.GetBytes((s.Length>8192?s.Substring(0,8192):s)+Environment.NewLine);
+    lock(gate){
+     while(bytes+entry.Length>LogBytes)bytes-=log.Dequeue().Length;
+     log.Enqueue(entry);bytes+=entry.Length;
+    }
+    if(output!=null)output(s);
+   };
    using(var p=new Process{StartInfo=start}){
     p.OutputDataReceived+=(s,e)=>line(e.Data);p.ErrorDataReceived+=(s,e)=>line(e.Data);
     p.Start();p.BeginOutputReadLine();p.BeginErrorReadLine();p.WaitForExit();
-    File.WriteAllText(Path.Combine(folder,"operation.log"),log.ToString(),Encoding.UTF8);
+    using(var file=File.Create(Path.Combine(folder,"operation.log")))
+     foreach(var entry in log)file.Write(entry,0,entry.Length);
+    PruneOperationLogs(folder);
     if(!File.Exists(response))return new OperationResult{Success=false,Title="操作未完成",Message="后台脚本提前结束。请查看日志："+Path.Combine(folder,"operation.log")};
    }
    return json.Deserialize<OperationResult>(File.ReadAllText(response,Encoding.UTF8));

@@ -13,7 +13,7 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8CockpitFOV\\Scripts\\main.lua",
-    "SHA256": "0C15AD4DE61B50C0C89BF6403891B36DF9AE89C2DB7FDDF4035921B377654B9E"
+    "SHA256": "39C7249402EF2927730D7D7BB67C8625AE3D70381967BA7930C9B8BE128E4D5F"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\config.ini",
@@ -25,7 +25,7 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\ac8_mouse_aim_010.dll",
-    "SHA256": "C49E0965B0841C6E9885289C111BF9F08933A54B271936A3AE16E9398919FD11"
+    "SHA256": "5740288A312F14B490BB05D1DB8436889F071B40DB5D62A93E18A87A3205CFED"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\camera-settings.lua",
@@ -40,12 +40,12 @@
     "SHA256": "47A79F137499E5980EFEF7E164555FED1145E9431CAD180673A9FFC5EBB0ED21"
   },
   {
-    "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\gaze.lua",
-    "SHA256": "7791EBB5EFE2A20F407BE389D18A648CBEABBF27EADD88B8A50D5134BE78BF11"
+    "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\gaze_probe.lua",
+    "SHA256": "B08A55FAFBD83B7B20EDEAB06DD925A3B4FCAC7162C2D8F911CA4BB3F429ACDA"
   },
   {
-    "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\gaze_probe.lua",
-    "SHA256": "053EAE194CDDAC0D0995C294A6D8593D59E6E86FEAD8AB544487EE84A257AF51"
+    "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\gaze.lua",
+    "SHA256": "42E3BEAD3846941A5C54D7E84CD1B50C090D47515511B7F5CE00B1BCCA5CEF10"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\helmet.lua",
@@ -57,11 +57,11 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\main.lua",
-    "SHA256": "229FE4B8AA515B45A7AE39EA5A997F390FAEC497F412462CD12028FD13C731A7"
+    "SHA256": "35F9100B8070D3C102B80F04F1FBAA3601D0CAB0A250E50BAD2C57EAE02AC192"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\native_hud.lua",
-    "SHA256": "99C433828DD56B08D28A962D1AE5A2BAD3ABCCFF846444BDCC29744FBEBC0992"
+    "SHA256": "E71A44BE109FC7E1A885AD06B0DBD62C0ED721ABFAF86912D91C3D8F958CAED7"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\observation.lua",
@@ -109,7 +109,7 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\acceptance_observer.lua",
-    "SHA256": "E9D8DBA619339327A93A388CED778AB0636350E6FD9EF361DDF9C3F5C1DBEAB5"
+    "SHA256": "4E424A7320F6FD9B002A61FD038E344AB04EFD7A264F9FD8282F681BC4837801"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\config.lua",
@@ -117,11 +117,11 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\fuse\\core.lua",
-    "SHA256": "8596A24C96DF0290FEC75B1F118E08C4DABBF1CA3D0747F8FC1AAD174F6DDAE5"
+    "SHA256": "9E62642BAD0A0009DA441991D8C3156550DFEEFD4C114B603533F294C7CF9D03"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\fuse\\main.lua",
-    "SHA256": "9CB2BE6195FB041464942E5C8A69A425B70FF19E57F9FA42CFF22D654D7E9558"
+    "SHA256": "3223CF8FE00349F59A3177001C3915A293BD831D954F088518D81102051245D1"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\fuse\\settings.lua",
@@ -137,7 +137,7 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\main.lua",
-    "SHA256": "E06CE0A7101C41B2FC7F607C965CD13D442C20F361265392C3A9F59CCFE01DAE"
+    "SHA256": "0497A706AFC7D170DC6AA351265EBE2985C975BE4BC9880F38B10821B4E81215"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\msl_visual_rules.lua",
@@ -145,19 +145,19 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\msl_visuals.lua",
-    "SHA256": "213A45C73DA8E0DE7112B3927F2DA3992A0E582D0B1E91F867EF6021B2593C4F"
+    "SHA256": "0F81016AA0B47DA715ADDC0CB879DF673F2611E01D29474F02C1519EDAB5822E"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\patch_core.lua",
     "SHA256": "A222ADFA763CDFC152B063BE5B0AE1984099B322285EFFC34D660108195E5F57"
   },
   {
-    "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\propnav\\AC8PropNav.dll",
-    "SHA256": "B4207774B64CE542CB9174708E25906CBCBBB785A9D361786753D30846BDA222"
-  },
-  {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\propnav_bridge.lua",
     "SHA256": "DCC29352477DF4364EAC232FD85FFF77B7191A009A122C5654837DFCDB4421A7"
+  },
+  {
+    "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\propnav\\AC8PropNav.dll",
+    "SHA256": "B4207774B64CE542CB9174708E25906CBCBBB785A9D361786753D30846BDA222"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8SourceInit\\Scripts\\selected_spec.lua",

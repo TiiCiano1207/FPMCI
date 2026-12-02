@@ -2,6 +2,13 @@
 
 本版汇总公开版 1.1.7 以来的更新。[查看当前项目首页的版本摘要](https://github.com/TiiCiano1207/FPMCI#120-更新--changes)。
 
+## Build 26581806 适配
+
+- 加入当前游戏 Build 26581806 的 EXE 哈希校验，重新定位并编译原生镜头控制、HUD 弹量与补给相关代码；继续识别 Build 25201480 和 26002268。
+- 「机体加强」移除在新版游戏中失效的特殊武器挂载整合及其部署入口，避免继续加载不兼容模块。
+- 保留「增加携带量」：玩家热焰弹 ×2、特殊武器总弹量 ×1.5；比例引导和按弹种近炸设置不受此移除影响。
+- 已完成静态签名、原生回归、工作台构建、包校验和启动预检；更新后游戏内验收由用户继续进行，未将这些检查表述为实机验证。
+
 ## 敌方 AI 增强
 
 - 合并 Ace Pilots (complete) 与 Ace Pilots Branched，在工作台左侧「敌方AI增强」专页管理启停、预设和自定义选项。游戏内快捷键已关闭，设置在下次启动游戏时生效。
@@ -25,6 +32,11 @@
 ## English
 
 This release covers the changes since public version 1.1.7.
+
+- Added executable validation for game Build 26581806 and relocated/rebuilt native camera, HUD-ammunition and rearm code. Builds 25201480 and 26002268 remain recognized.
+- Removed the integrated special-weapon loadout module and deployment entry that became incompatible with the updated game.
+- Kept the Player Flare ×2 / Special-Weapon Ammo ×1.5 option, proportional guidance and per-missile proximity-fuse controls.
+- Static signatures, native regressions, workbench compilation, package validation and launch preflight are the current validation scope. Updated-game acceptance remains pending.
 
 - The workbench merges Ace Pilots (complete) and Ace Pilots Branched into the Enemy AI Enhancement sidebar page. Enable or configure it before launching. Its in-game hotkeys are disabled, and settings apply on the next launch.
 - Six presets apply a set of values at once. Pilot rank, maneuver weights, aircraft performance, combat behavior, scope and AI scripts can then be adjusted individually. Hover over a control for its Chinese description.

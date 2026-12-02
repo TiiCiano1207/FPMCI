@@ -23,7 +23,7 @@ $statePath=Join-Path $root 'active-session.json'
 . (Join-Path $root 'Runtime-Settings.ps1')
 . (Join-Path $root 'Backup-Retention.ps1')
 Assert-AC8NoLinks $w64
-$expectedHashes=@('51510E2A520565DBE81FB0D569E95CD4393077ACAAA859371489B80B8128829F','3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2')
+$expectedHashes=@('51510E2A520565DBE81FB0D569E95CD4393077ACAAA859371489B80B8128829F','3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2','388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F')
 $operation=$null
 $operation=Enter-AC8Operation $gameRoot
 try {
@@ -52,12 +52,14 @@ function Cleanup-Owned($state,[bool]$Analyze=$true) {
   if(Test-Path -LiteralPath $runtime){
    try{Sync-AC8RuntimeSettings $root $runtime $state}catch{Write-Host ('游戏内设置同步未完成：'+$_.Exception.Message)}
    # Preserve diagnostic inputs, not another copy of DLLs, textures and fonts.
-   foreach($file in Get-ChildItem -LiteralPath $runtime -File -Recurse | Where-Object {$_.Extension -in @('.csv','.jsonl','.log','.json','.ini','.txt')}){
+   foreach($file in Get-ChildItem -LiteralPath $runtime -File -Recurse | Where-Object {$_.Extension -in @('.csv','.jsonl','.log','.json','.ini','.txt') -or ((Get-AC8LogFileLimit $_.Name) -gt 0 -and $_.Extension -ne '.dmp')}){
     $destination=Join-Path (Join-Path $state.Results 'runtime-copy') $file.FullName.Substring($runtime.Length+1)
     New-Item -ItemType Directory -Path (Split-Path $destination) -Force | Out-Null
-    Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    $limit=Get-AC8LogFileLimit $file.Name
+    if($limit -gt 0 -and $file.Length -gt $limit){Copy-AC8LogTail $file.FullName $destination $limit}
+    else{Copy-Item -LiteralPath $file.FullName -Destination $destination -Force}
    }
-   $log=Join-Path $runtime 'UE4SS.log'
+   $log=Join-Path $state.Results 'runtime-copy/UE4SS.log'
    if(Test-Path -LiteralPath $log){Copy-Item -LiteralPath $log -Destination (Join-Path $state.Results 'UE4SS.log') -Force}
   }
   $after=Get-SaveHashes
@@ -75,9 +77,9 @@ $validation=Get-Content -LiteralPath (Join-Path $root 'validation-status.json') 
 if($validation.deploymentAllowed -ne $true){throw 'Candidate is gated off. No game files staged. See validation-status.json.'}
 if(Test-Path -LiteralPath $statePath){Stop-AC8Problem 'OLD_SESSION' '上一次运行尚未完成清理。' '正常关闭游戏后运行 Cleanup-Offline.cmd，再从 Steam 或 Start.cmd 启动。'}
 if(Get-Process -Name AceCombat8 -ErrorAction SilentlyContinue){throw 'Game is already running.'}
-if(!(Get-Process -Name steam -ErrorAction SilentlyContinue)){throw 'Start Steam first.'}
+if(!$CheckOnly -and !(Get-Process -Name steam -ErrorAction SilentlyContinue)){throw 'Start Steam first.'}
 $gameHash=if(Test-Path -LiteralPath $exe){(Get-AC8FileHash -LiteralPath $exe).Hash}
-if($gameHash -notin $expectedHashes){throw 'Game build mismatch. Supported builds: 25201480 and 26002268. Unknown executables are blocked.'}
+if($gameHash -notin $expectedHashes){throw 'Game build mismatch. Supported builds: 25201480, 26002268 and 26581806. Unknown executables are blocked.'}
 foreach($n in 'dwmapi.dll','ue4ss','steam_appid.txt'){
  if(Test-Path -LiteralPath (Join-Path $w64 $n)){Stop-AC8Problem 'LOADER_CONFLICT' "检测到已有加载器：$n" '请从 Steam 或 Start.cmd 进入恢复流程，或运行 Recover-Cleanup.cmd 核对归属后清理。'}
 }
@@ -162,10 +164,7 @@ try {
  $stage='启动游戏'
  $launchArguments=@('-eac-nop-loaded','-nosplash')
  Write-Host ('GAME_ARGUMENTS: '+($launchArguments -join ' '))
- if(Test-Path -LiteralPath (Join-Path $root 'multirole-balance.enabled')){
-  $env:FPMCI_SP_LOADOUT_FILE=Join-Path $root 'Multirole-Loadouts.ini'
- }
- $env:FPMCI_ACE_PILOTS_BUILD=if($gameHash -eq $expectedHashes[1]){'26002268'}else{'25201480'}
+ $env:FPMCI_ACE_PILOTS_BUILD=if($gameHash -eq $expectedHashes[0]){'25201480'}else{'26002268'}
  $game=Start-Process -FilePath $exe -WorkingDirectory $w64 -ArgumentList $launchArguments -WindowStyle Normal -PassThru
  Write-AC8Json ([pscustomobject]@{Stage='monitoring';MonitorPID=$PID;GamePID=$game.Id;Time=[DateTime]::UtcNow.ToString('o')}) (Join-Path $results 'monitor-status.json')
  $state.PID=$game.Id
@@ -189,8 +188,13 @@ try {
  }else{
   Write-Host '[EXITED] Game ended before source initialization readiness. Log will be preserved.'
  }
+ $lastSyncWarning=''
  while(!$game.WaitForExit(500)){
-  try{Sync-AC8RuntimeSettings $root (Join-Path $w64 'ue4ss') $state}catch{Write-Host ('游戏内设置同步稍后重试：'+$_.Exception.Message)}
+  try{Sync-AC8RuntimeSettings $root (Join-Path $w64 'ue4ss') $state;$lastSyncWarning=''}
+  catch{
+   $message=$_.Exception.Message
+   if($message -ne $lastSyncWarning){Write-Host ('游戏内设置同步稍后重试：'+$message);$lastSyncWarning=$message}
+  }
  }
  try{Sync-AC8RuntimeSettings $root (Join-Path $w64 'ue4ss') $state}catch{Write-Host ('游戏内设置同步将在清理后重试：'+$_.Exception.Message)}
  }catch{

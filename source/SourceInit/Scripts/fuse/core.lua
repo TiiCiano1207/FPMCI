@@ -35,7 +35,7 @@ function M.new(api,settings)
   end
   return j
  end
- function self.trigger(w,kind,distance)
+ function self.trigger(w,kind,distance,crossedBetweenFrames)
   local setting=settings[kind]
   if not setting or not setting.enabled or distance>setting.trigger*100 or distance<0 or distance~=distance then return false end
   local burst={bShouldDetonateOnMiss=true,ProximityFuseRadiusSquared=(setting.trigger*100)^2,
@@ -52,9 +52,19 @@ function M.new(api,settings)
   local j={original=original,live=true};journals[id]=j
   local ok,err=pcall(function()
    for k,v in pairs(burst)do api.set(w,k,v);assert(equal(api.get(w,k),v),'Fuse readback failed: '..k)end
+   local function expire()
+    api.set(w,'LifeTime',0.001)
+    assert(equal(api.get(w,'LifeTime'),0.001),'Fuse lifetime readback failed')
+   end
+   if crossedBetweenFrames then
+    -- The missile has already passed the trigger boundary. Do not defer to
+    -- another Lua sample before requesting the engine's expiry path.
+    expire()
+    return
+   end
    api.after(2,function()
     if journals[id]==j and j.live and api.valid(w) and api.id(w)==id and api.flying(w)then
-     local applied,why=pcall(function()api.set(w,'LifeTime',0.001);assert(equal(api.get(w,'LifeTime'),0.001),'Fuse lifetime readback failed')end)
+     local applied,why=pcall(expire)
      if not applied then j.live=false;api.report(why)end
     end
    end)

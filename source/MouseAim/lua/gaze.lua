@@ -1,3 +1,12 @@
+-- Bound this Lua producer for the lifetime of the game process.
+local emitLog=print
+local remainingLogBytes=512*1024
+local function print(message)
+    local line=tostring(message):sub(1,4096)
+    if #line+1>remainingLogBytes then return end
+    remainingLogBytes=remainingLogBytes-#line-1
+    emitLog(line)
+end
 -- No key binding guesses or global object searches. Focus: 0.2.24 capture;
 -- ImpactCamera activation: 0.2.27 capture at 5.801s / 12.489s.
 local M={}
