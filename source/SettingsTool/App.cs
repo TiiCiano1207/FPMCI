@@ -34,8 +34,8 @@ namespace AC8Settings {
   List<Button> navButtons=new List<Button>();List<Editor> editors=new List<Editor>();
   List<Shape> reticle=new List<Shape>();Canvas previewCanvas;
   FontFamily numbers=new FontFamily("Consolas");
-  readonly string[] pageCodes={"FLIGHT CONTROL","CAMERA & VIEW","RETICLE & HUD","KEY BINDINGS","ADVANCED CONTROL","INSTALL & LAUNCH","MOD MANAGEMENT","INSTALL GUIDE","AIRCRAFT ENHANCEMENT","ENEMY AI"};
-  readonly string[] titles={"鼠标与飞控","相机与视角","准星与显示","键位设置","高级飞控","安装与启动","模组管理","安装说明","机体加强",AcePilotsSettings.Title};
+  readonly string[] pageCodes={"FLIGHT CONTROL","CAMERA & VIEW","RETICLE & HUD","KEY BINDINGS","ADVANCED CONTROL","INSTALL & LAUNCH","MOD MANAGEMENT","INSTALL GUIDE","PROPORTIONAL GUIDANCE","ENEMY AI"};
+  readonly string[] titles={"鼠标与飞控","相机与视角","准星与显示","键位设置","高级飞控","安装与启动","模组管理","安装说明","比例引导加强",AcePilotsSettings.Title};
   readonly string[] descriptions={
    "调整操纵手感。这里显示的是当前配置，保存后下次启动生效。",
    "调整 FOV、驾驶舱平滑跟随，以及机外镜头的位置与响应。",
@@ -47,8 +47,8 @@ namespace AC8Settings {
    "安装 MOD 并设置游戏启动方式。",
    "管理玩家携带量，并按弹种调整比例引导和近炸。",
    "在游戏外设置飞行员技能、交战行为和作用范围。"};
-  readonly string[] names={"安装与启动","常用设置","相机与视角","准星与显示","键位设置","高级飞控","机体加强","模组管理"};
-  readonly int[] navPages={5,0,1,2,3,4,8,6};
+  readonly string[] names={"安装与启动","常用设置","比例引导加强","相机与视角","准星与显示","键位设置","高级飞控","模组管理"};
+  readonly int[] navPages={5,0,8,1,2,3,4,6};
   readonly string[] icons={
    "M2,4 L18,4 M2,10 L18,10 M2,16 L18,16 M7,1 L7,7 M14,7 L14,13 M9,13 L9,19",
    "M2,6 L13,6 L13,15 L2,15 Z M13,9 L19,6 L19,15 L13,12",
@@ -76,7 +76,7 @@ namespace AC8Settings {
     ()=>{if(CommitEditors()){ShowPage(AcePilotsSettings.Page);Changed();}});
    AutomationProperties.SetName(acePilotsNavigation,AcePilotsSettings.Title);
    acePilotsNavigation.Visibility=Visibility.Collapsed;
-   nav.Children.Insert(2,acePilotsNavigation);
+   nav.Children.Insert(3,acePilotsNavigation);
    save.Click+=(s,e)=>{if(page==5)RunOperation("Save");else Save();};
    ((Button)Window.FindName("InstallGuide")).Click+=(s,e)=>{if(CommitEditors())ShowPage(7);};
    ((Button)Window.FindName("StartGame")).Click+=(s,e)=>RunOperation("Start");
@@ -106,6 +106,7 @@ namespace AC8Settings {
   }
   Button NavigationButton(string label,string icon,Action select){
    var button=new Button{Style=(Style)Window.FindResource("Nav"),HorizontalContentAlignment=HorizontalAlignment.Left};
+   AutomationProperties.SetName(button,label);
    var grid=new Grid();grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(26)});grid.ColumnDefinitions.Add(new ColumnDefinition());
    var path=new System.Windows.Shapes.Path{Data=Geometry.Parse(icon),StrokeThickness=1.4,Width=18,Height=18,Stretch=Stretch.Uniform,VerticalAlignment=VerticalAlignment.Center};
    path.SetBinding(Shape.StrokeProperty,new System.Windows.Data.Binding("Foreground"){Source=button});

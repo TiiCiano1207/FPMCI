@@ -19,7 +19,7 @@ namespace AC8Settings {
     var app=new Application();var ui=new SettingsWindow(root,true);
     ui.Window.Left=-12000;ui.Window.Top=-12000;ui.Window.WindowStartupLocation=WindowStartupLocation.Manual;ui.Window.ShowInTaskbar=false;ui.Window.ShowActivated=false;ui.Window.Show();
     ui.ShowPage(8);ui.Window.UpdateLayout();
-    Check(((TextBlock)ui.Window.FindName("PageTitle")).Text=="机体加强","Missile page not renamed.");
+    Check(((TextBlock)ui.Window.FindName("PageTitle")).Text=="比例引导加强","Proportional-guidance page not renamed.");
     Check(!Children(ui.Window).OfType<CheckBox>().Any(x=>AutomationProperties.GetName(x)=="启用特殊武器挂载"),"Removed special-weapon toggle is still visible.");
     Check(Children(ui.Window).OfType<TextBlock>().Any(x=>x.Text=="可修改比例引导"),"Proportional-guidance heading is missing.");
     Check(Children(ui.Window).OfType<TextBlock>().Any(x=>x.Text=="控制导弹计算目标提前位置的强度，数值范围 0–1；数值越高，提前量越大。设为 0 只取消提前量修正，不会关闭导弹追踪。下次启动游戏时生效。"),"Proportional-guidance explanation is missing.");
@@ -152,6 +152,10 @@ namespace AC8Settings {
     var navigation=(StackPanel)ui.Window.FindName("Navigation");
     bool aceInstalled=AcePilotsSettings.FindInstalled(root)!=null;
     Check(navigation.Children.OfType<Button>().Count(b=>b.Visibility==Visibility.Visible)==(aceInstalled?9:8),"Unexpected sidebar entries.");
+    var sidebar=navigation.Children.OfType<Button>().ToArray();
+    int guidanceIndex=Array.FindIndex(sidebar,b=>AutomationProperties.GetName(b)=="比例引导加强");
+    int enemyIndex=Array.FindIndex(sidebar,b=>AutomationProperties.GetName(b)==AcePilotsSettings.Title);
+    Check(guidanceIndex>=0&&enemyIndex==guidanceIndex+1,"Proportional guidance is not immediately above enemy AI in the sidebar.");
     if(aceInstalled)CheckAcePilotsPage(ui,root,navigation);
     Check(!Children(navigation).OfType<TextBlock>().Any(x=>x.Text.Contains("诊断")||x.Text.Contains("分析")),"Diagnostics/analysis entry remains visible.");
     foreach(int pageIndex in Enumerable.Range(0,9)){

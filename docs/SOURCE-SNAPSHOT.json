@@ -850,7 +850,7 @@
     },
     {
       "path": "source/SettingsTool/App.cs",
-      "sha256": "bf15bc5c67e316078685ec7a57038bf1cf26cfd12c2b72e1d6508fd03246cea3"
+      "sha256": "c0bc87e8e96b124eb98f1e2605dc2619421c96c067e472525383305cc5bd95a3"
     },
     {
       "path": "source/SettingsTool/app.ico",
@@ -910,7 +910,7 @@
     },
     {
       "path": "source/SettingsTool/SelfTest.cs",
-      "sha256": "ab7a3d10863fcf062e242c82a895c43568c925bf59a6fd67509306808ea3893e"
+      "sha256": "fb59b31521fe04d32aa2c40769a151bc2882b9f9b7b7c74aac2292dc86822cb9"
     },
     {
       "path": "source/SettingsTool/Settings.cs",
