@@ -20,8 +20,7 @@ namespace AC8Settings {
     ui.Window.Left=-12000;ui.Window.Top=-12000;ui.Window.WindowStartupLocation=WindowStartupLocation.Manual;ui.Window.ShowInTaskbar=false;ui.Window.ShowActivated=false;ui.Window.Show();
     ui.ShowPage(8);ui.Window.UpdateLayout();
     Check(((TextBlock)ui.Window.FindName("PageTitle")).Text=="机体加强","Missile page not renamed.");
-    var spWeaponToggle=Children(ui.Window).OfType<CheckBox>().Single(x=>AutomationProperties.GetName(x)=="启用特殊武器挂载");
-    Check(spWeaponToggle.IsVisible,"SP Weapon Customizer 2.9 toggle missing.");
+    Check(!Children(ui.Window).OfType<CheckBox>().Any(x=>AutomationProperties.GetName(x)=="启用特殊武器挂载"),"Removed special-weapon toggle is still visible.");
     var fuseBoxes=Children(ui.Window).OfType<CheckBox>().Where(x=>AutomationProperties.GetName(x).EndsWith(" 近炸增强")).ToArray();
     Check(fuseBoxes.Length==11,"Expected eleven per-type fuse switches.");
     fuseBoxes.Single(x=>AutomationProperties.GetName(x)=="MSL 近炸增强").IsChecked=true;

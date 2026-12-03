@@ -8,6 +8,10 @@ foreach($name in @('Keybinding-Settings.ps1','optional-mods/AC8EnhancedHUD/Scrip
 $validation=Get-Content -LiteralPath (Join-Path $PackageRoot 'validation-status.json') -Raw | ConvertFrom-Json
 if($validation.deploymentAllowed -ne $true){throw 'Package is gated off by validation-status.json.'}
 $payload=[IO.Path]::GetFullPath((Join-Path $PackageRoot 'payload'))
+$ue4ss=Join-Path $payload 'Game\Binaries\Win64\ue4ss\UE4SS.dll'
+$expectedUE4SS='680A026890ABB4D0DF2211251F8DEFC1681A584275F1521DCC0FE30AF480006F'
+if(!(Test-Path -LiteralPath $ue4ss -PathType Leaf)){throw 'Incomplete package: missing the pinned UE4SS runtime.'}
+if(![string]::Equals((PackageSHA256 $ue4ss),$expectedUE4SS,[StringComparison]::OrdinalIgnoreCase)){throw 'Incompatible UE4SS runtime: the mouse-flight bridge requires the pinned runtime.'}
 $manifest=Get-Content -LiteralPath (Join-Path $PackageRoot 'payload-manifest.json') -Raw | ConvertFrom-Json
 $actual=@(Get-ChildItem -LiteralPath $payload -File -Recurse)
 if($actual.Count -ne $manifest.Count){throw 'Payload file count differs from manifest.'}
@@ -28,4 +32,4 @@ $null=Read-AC8FuseSettings (Join-Path $PackageRoot 'ProximityFuse.ini')
 $null=Read-FeatureSettings (Join-Path $PackageRoot 'features.ini')
 . (Join-Path $PSScriptRoot 'Keybinding-Settings.ps1')
 $null=Read-AC8Keybindings (Join-Path $PackageRoot 'Keybindings.ini')
-Write-Host 'PACKAGE CHECK passed: required files, deployment gate, payload hashes and settings. No game started.'
+Write-Host 'PACKAGE CHECK passed: required files, pinned mouse-flight runtime, deployment gate, payload hashes and settings. No game started.'

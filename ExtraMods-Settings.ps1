@@ -227,16 +227,6 @@ function Move-AC8ExtraMod([string]$Root,[string]$Name,[string]$Target,[bool]$Bef
 }
 
 function Get-AC8EnabledExtraMods([string]$Root) {
- if(Test-Path -LiteralPath (Join-Path $Root 'sp-weapon-customizer.enabled') -PathType Leaf){
-  $source=Join-Path $Root 'optional-mods/SPWeaponCustomizer'
-  if(Test-Path -LiteralPath (Join-Path $Root 'ue4ss-mods/SPWeaponCustomizer')){throw '发现重复的 SP Weapon Customizer，请先停用附加 MOD 中的副本。'}
-  foreach($file in @('Scripts/main.lua','Scripts/build.lua','Scripts/slot_plan.lua','Scripts/weapon_display.lua','native/spwmenu_runtime.dll','Settings.ini')){
-   if(!(Test-Path -LiteralPath (Join-Path $source $file) -PathType Leaf)){throw 'SP Weapon Customizer 2.9 模块不完整。'}
-  }
-  $settings=Get-Content -LiteralPath (Join-Path $source 'Settings.ini') -Raw -Encoding UTF8
-  if($settings -notmatch '(?ms)^\[Ammo\]\s*.*?^UseHighestCapacity\s*=\s*0\s*$'){throw '为避免与「增加携带量」冲突，SPWC 的 UseHighestCapacity 必须为 0。'}
-  [pscustomobject]@{Name='SPWeaponCustomizer';Path=$source;Files=@(Get-AC8Snapshot $source)}
- }
  if(Test-Path -LiteralPath (Join-Path $Root 'carry-capacity-probe.enabled') -PathType Leaf){
   $source=Join-Path $Root 'optional-mods/FPMCICarryCapacity'
   if(Test-Path -LiteralPath (Join-Path $Root 'ue4ss-mods/FPMCICarryCapacity')){throw '发现重复的携带量模块。'}
@@ -311,17 +301,6 @@ function Invoke-AC8ExtraModAction($Request,[string]$Root) {
    throw '请先结束当前会话并完成恢复，再管理附加 MOD。'
   }
   if($Request.Action -in @('HudSave','HudEnable','HudDisable')){return Invoke-AC8HudAction $Request $Root}
-  if($Request.Action -in @('SpWeaponEnable','SpWeaponDisable')){
-   $flag=Join-Path $Root 'sp-weapon-customizer.enabled'
-   if($Request.Action -eq 'SpWeaponEnable'){
-    if(Test-Path -LiteralPath (Join-Path $Root 'ue4ss-mods/SPWeaponCustomizer')){throw '请先停用附加 MOD 中的 SP Weapon Customizer，避免重复加载。'}
-    foreach($file in @('Scripts/main.lua','Scripts/build.lua','Scripts/slot_plan.lua','Scripts/weapon_display.lua','native/spwmenu_runtime.dll','Settings.ini')){
-     if(!(Test-Path -LiteralPath (Join-Path $Root "optional-mods/SPWeaponCustomizer/$file") -PathType Leaf)){throw 'SP Weapon Customizer 2.9 模块不完整。'}
-    }
-    if(!(Test-Path -LiteralPath $flag)){[IO.File]::Open($flag,'CreateNew','Write','None').Dispose()}
-   }elseif(Test-Path -LiteralPath $flag){Assert-AC8NoLinks $flag;[IO.File]::Delete($flag)}
-   return [pscustomobject]@{Success=$true;Message='特殊武器挂载设置已保存，下次启动游戏生效。'}
-  }
   if($Request.Action -in @('CarryCapacityEnable','CarryCapacityDisable')){
    $flag=Join-Path $Root 'carry-capacity-probe.enabled'
    if($Request.Action -eq 'CarryCapacityEnable'){

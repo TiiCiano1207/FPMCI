@@ -6,10 +6,10 @@ $r=Get-Content -LiteralPath $Request -Raw -Encoding UTF8 | ConvertFrom-Json
 $root=[IO.Path]::GetFullPath([string]$r.Root)
 $result=$null
 try{
- if([string]$r.Action -notin @('Discover','Check','Save','Start','StartDirect','Recover','Cleanup','Disable','Enable','CheckOriginal','Analyze','CheckPackage','ExtraList','ExtraPreview','ExtraImport','ExtraEnable','ExtraDisable','ExtraBefore','ExtraAfter','ExtraRemove','HudEnable','HudDisable','HudSave','SpWeaponEnable','SpWeaponDisable','CarryCapacityEnable','CarryCapacityDisable')){throw 'Unsupported workbench action.'}
+ if([string]$r.Action -notin @('Discover','Check','Save','Start','StartDirect','Recover','Cleanup','Disable','Enable','CheckOriginal','Analyze','CheckPackage','ExtraList','ExtraPreview','ExtraImport','ExtraEnable','ExtraDisable','ExtraBefore','ExtraAfter','ExtraRemove','HudEnable','HudDisable','HudSave','CarryCapacityEnable','CarryCapacityDisable')){throw 'Unsupported workbench action.'}
  . (Join-Path $root 'Gui-Core.ps1')
  switch([string]$r.Action){
-  {$_ -in @('ExtraList','ExtraPreview','ExtraImport','ExtraEnable','ExtraDisable','ExtraBefore','ExtraAfter','ExtraRemove','HudEnable','HudDisable','HudSave','SpWeaponEnable','SpWeaponDisable','CarryCapacityEnable','CarryCapacityDisable')}{
+  {$_ -in @('ExtraList','ExtraPreview','ExtraImport','ExtraEnable','ExtraDisable','ExtraBefore','ExtraAfter','ExtraRemove','HudEnable','HudDisable','HudSave','CarryCapacityEnable','CarryCapacityDisable')}{
    . (Join-Path $root 'ExtraMods-Settings.ps1')
    $result=Invoke-AC8ExtraModAction $r $root
   }

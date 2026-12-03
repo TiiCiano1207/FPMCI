@@ -2,7 +2,7 @@
   "deploymentAllowed": true,
   "candidateOnly": false,
   "releaseAccepted": false,
-  "scope": "FPMCI 1.2.1 Build 26581806 compatibility release: exact executable hash and relocated native sites retained; upstream SP Weapon Customizer 2.9 restored with UE4SS 3.0.1-1181 and UseHighestCapacity=0. Static integration, UI regression, package validation and launch preflight passed. Game-session loadout, hangar/flight model and firing validation remains pending.",
+  "scope": "FPMCI 1.2.1 corrective update for Build 26581806: the special-weapon loadout integration is removed completely, and the UE4SS runtime is pinned to the SHA-256 required by the mouse-flight bridge. Static integration, UI regression, package validation and launch preflight passed. In-game mouse-flight, HUD, capacity and proximity-fuse validation remains pending.",
   "nativeControllerVersion": "2.4.2",
   "gameBuild": "26581806"
 }

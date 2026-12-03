@@ -73,22 +73,6 @@ namespace AC8Settings {
  }
  public sealed partial class SettingsWindow {
   void GuidancePage(){
-   bool spWeaponEnabled=File.Exists(Path.Combine(store.Root,"sp-weapon-customizer.enabled"));
-   Section("特殊武器挂载","使用 SP Weapon Customizer 2.9 在游戏的 SP1 / SP2 菜单中选择武器。兼容新版智能挂点与机库模型；下次启动生效。");
-   var spWeaponRow=Row("启用特殊武器挂载","单人离线使用；已与增加携带量兼容。");
-   var spWeaponSwitch=new CheckBox{IsChecked=spWeaponEnabled,Content=spWeaponEnabled?"已开启":"已关闭",VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Right};
-   AutomationProperties.SetName(spWeaponSwitch,"启用特殊武器挂载");
-   Grid.SetColumn(spWeaponSwitch,1);spWeaponRow.Children.Add(spWeaponSwitch);
-   spWeaponSwitch.Click+=(sender,args)=>{
-    try{
-     bool wanted=spWeaponSwitch.IsChecked==true;
-     var result=Operations.Run(new OperationRequest{Root=store.Root,Action=wanted?"SpWeaponEnable":"SpWeaponDisable"},null);
-     if(!result.Success)throw new IOException(result.Message);
-     spWeaponEnabled=wanted;SetStatus(result.Message);
-    }catch(Exception ex){spWeaponSwitch.IsChecked=spWeaponEnabled;SetStatus(ex.Message,true);}
-    spWeaponSwitch.Content=spWeaponEnabled?"已开启":"已关闭";
-   };
-
    bool capacityEnabled=File.Exists(Path.Combine(store.Root,"carry-capacity-probe.enabled"));
    Section("携带量","调整玩家机体的热焰弹和特殊武器携带量。");
    var capacityRow=Row("增加携带量","玩家热焰弹 ×2，特殊武器总弹量 ×1.5，下次启动生效。");

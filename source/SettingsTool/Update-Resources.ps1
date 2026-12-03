@@ -24,7 +24,6 @@ if(Test-Path -LiteralPath $optional -PathType Container){
   $known[$relative]=$true
  }
 }
-if(Test-Path -LiteralPath (Join-Path $PackageRoot 'sp-weapon-customizer.enabled') -PathType Leaf){$known['sp-weapon-customizer.enabled']=$true}
 if(Test-Path -LiteralPath (Join-Path $PackageRoot 'carry-capacity-probe.enabled') -PathType Leaf){$known['carry-capacity-probe.enabled']=$true}
 $utf8=New-Object Text.UTF8Encoding($false)
 $updated=@{}

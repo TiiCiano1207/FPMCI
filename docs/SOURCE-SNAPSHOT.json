@@ -1,8 +1,8 @@
 {
   "source_version": "2.4.2",
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-03",
   "native_sha256": "5740288A312F14B490BB05D1DB8436889F071B40DB5D62A93E18A87A3205CFED",
-  "note": "FPMCI 1.2.1 release: Steam Build 26581806 native adaptations retained; upstream SP Weapon Customizer 2.9 restored with UE4SS 3.0.1-1181 and UseHighestCapacity=0; carry-capacity, guidance and proximity-fuse controls retained; inactive logs bounded. Static integration, UI regression, package validation and launch preflight passed. Updated-game live acceptance remains pending.",
+  "note": "FPMCI 1.2.1 corrective update: Steam Build 26581806 native adaptations retained; special-weapon loadout integration removed completely; UE4SS pinned to the runtime required by the mouse-flight bridge; carry-capacity, guidance and proximity-fuse controls retained; inactive logs bounded. Static integration, UI regression, package validation and launch preflight passed. Updated-game live acceptance remains pending.",
   "files": [
     {
       "path": "Backup-Retention.ps1",
@@ -14,11 +14,11 @@
     },
     {
       "path": "CHANGELOG-1.2.1.md",
-      "sha256": "e7d87dcc9730aeabdb6bf6a232e798d4f6374a18c78bd91e0c9832a3f8d4e2d1"
+      "sha256": "5764e309e20ef8f4ba3c35e29f9cf381876d9f84e9a3e43630ae9d5f43ef57e3"
     },
     {
       "path": "Check-Package.ps1",
-      "sha256": "b986abb63282f6135d1ad9e86e70069b0daa591304be38ce2f6dedaae88b391f"
+      "sha256": "284159cd83627086c1579a052a2f36e16185441dc40080cca3db532d2e37b832"
     },
     {
       "path": "Cleanup-Core.ps1",
@@ -26,7 +26,7 @@
     },
     {
       "path": "ExtraMods-Settings.ps1",
-      "sha256": "08ff3156295067517151814a958c2f4cca6a90c05637ce1cc313d67a9ed4b37e"
+      "sha256": "cea40e66972ec497a5c9bdedc95e9146abc85e0a57538ec86ed20e937f36a496"
     },
     {
       "path": "Gui-Core.ps1",
@@ -167,106 +167,6 @@
     {
       "path": "optional-mods/FPMCICarryCapacity/Scripts/main.lua",
       "sha256": "1244b5b941f510a99fd348fb444c9e23250dc98049e157a8f309c23342a34b00"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/enabled.txt",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/native/spwmenu_runtime.dll",
-      "sha256": "d9db24b1d8459a95c4284b6dee5a1bcb25c055cce7e25e38a26026fe7255c10f"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/ammo_defaults.lua",
-      "sha256": "f67dfdd09d0e37a19b4eca65c274a1e2d936e388cc9adcd75e9b2cb58f25c0b7"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/ammo.lua",
-      "sha256": "4873fb24a7c476f3984547b6ead652e6b2e964c90b3ee1ac53a40042dfe6161e"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/array_reader.lua",
-      "sha256": "854b5d3f0fff9c0e98ba94e37e9d478786a9cce61b3d41259ec23244e632660c"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/beginplay.lua",
-      "sha256": "e18cad57585e819d6b6e6cdef544500ebe2de5c467c4c79ac0bf26d79b0d5ea8"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/build.lua",
-      "sha256": "cff3fca4edfac4b4fde2bb55381b2e9130d11b73e40374641f07166f22f1cefc"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/definitions.lua",
-      "sha256": "27b59599ba3a4c153eadd67c72825af5ff758e0d26bd1e85bafb998b1ba5c290"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/diagnostics.lua",
-      "sha256": "10b30bdfb8709c1a1a58452cc4dbbf209fcde40dfb2d237b5ebddf22f1c0ff0e"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/main.lua",
-      "sha256": "aac579220456cce9644b7976137a9e894c9c59bfc5618f28aebfad2ecf8f1008"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/menu_plan.lua",
-      "sha256": "46202973879b858ac654fc832ebc206bf56bfbc68941b2fa74365f6d34d8d8a9"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/menu_runtime.lua",
-      "sha256": "a42ae681ab5ff9e74a8f49235e396abfaae3afbb9a708683137b461d628301ac"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/models.lua",
-      "sha256": "ee49a5be2af21f2a5b08d3e6d4db7f8bdec5482ee26fb6a1e5323997fc7cbc6d"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/mount_paths.lua",
-      "sha256": "505262588f6ac6c691245720e16295245e47a1e39ff0446041153770125a8252"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/mounts.lua",
-      "sha256": "faefc448d4bd0b5f87bab5a4c37776126957a4d7b705535185f6d7bfd7c720a5"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/ownership.lua",
-      "sha256": "de5715cf13c7645f7cf2b9509993d1194252850aa57a12de61f4fed22883a0c4"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/plane_ids.lua",
-      "sha256": "19996efe762141df3b5e48d991ef70d914510964c869bb85d2770a0385379d84"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/preview_assets.lua",
-      "sha256": "2ef4ef1873890640179b21cd9870a9eb48f1287ebc3c0da0618a053178f799ae"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/preview_impl.lua",
-      "sha256": "7b238f3df211ad1c858b1f749950797bad87bf1fe47d79bd72b624f4ac0a1373"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/preview.lua",
-      "sha256": "5881b0161209ab94bf39893d4b5530ce4d1237fb7b3ffef5c61531a9fc09e29b"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/resupply.lua",
-      "sha256": "586de039e22b0a86e2d448e8941837f7bf8afc27896c5837c440416db14f26ea"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/slot_plan.lua",
-      "sha256": "db71908cbcbba29de6b80a52bfe9936b1c95c4aa578e310db08c50282bbbea22"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Scripts/weapon_display.lua",
-      "sha256": "4d0bdacfb64a1d4caefef1c9904126b30525c8623102b42c381fd3a35ca872d3"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Settings.Default.ini",
-      "sha256": "880a00ac9fdb3fe9bbe3a6b700e79c1a2f77b60773cd0cf85d429796ec23247d"
-    },
-    {
-      "path": "optional-mods/SPWeaponCustomizer/Settings.ini",
-      "sha256": "880a00ac9fdb3fe9bbe3a6b700e79c1a2f77b60773cd0cf85d429796ec23247d"
     },
     {
       "path": "PowerShell-Compat.ps1",
@@ -950,7 +850,7 @@
     },
     {
       "path": "source/SettingsTool/App.cs",
-      "sha256": "9310e1456d9e07be4c352ecbb587c59e54a6fb1af878871b03e54f15bf2b4840"
+      "sha256": "bf15bc5c67e316078685ec7a57038bf1cf26cfd12c2b72e1d6508fd03246cea3"
     },
     {
       "path": "source/SettingsTool/app.ico",
@@ -990,7 +890,7 @@
     },
     {
       "path": "source/SettingsTool/Guidance.cs",
-      "sha256": "0e350db9620fb520d7403208f1d6e0b05098102fc3bfbcd24b68ac5f60c76e24"
+      "sha256": "9618fed8359aa7e59a14a7e41b0c99fc3d6b58cf42f487e077daeb9fbedb9e15"
     },
     {
       "path": "source/SettingsTool/MainWindow.xaml",
@@ -1010,7 +910,7 @@
     },
     {
       "path": "source/SettingsTool/SelfTest.cs",
-      "sha256": "8462bb73fba177d977da5357b8f7bbd7a2fbbc2464c828d9bcb31b00c5cd0773"
+      "sha256": "9ba2a840a692aa3be90ca3237d18b0f49862017be62cf940c8e7f991406f0307"
     },
     {
       "path": "source/SettingsTool/Settings.cs",
@@ -1026,11 +926,11 @@
     },
     {
       "path": "source/SettingsTool/Update-Resources.ps1",
-      "sha256": "b62d0d70b8f7a67cb0d1421b26623fd77ba6787a3edbd9901313010960fcfde8"
+      "sha256": "cc33e12cba661bf124dbe68f0121aa06dde39bbd12d5109a776bad08ca769e72"
     },
     {
       "path": "source/SettingsTool/Workbench-Worker.ps1",
-      "sha256": "1f4124db6a2acf830fcbbeec5d938461714f8984ad0e8610213c1153f6efb2c2"
+      "sha256": "06fbc878a391d9abe1d0adff1318fa58431bb4db54ee9b6c62f6815596c2a47d"
     },
     {
       "path": "source/SettingsTool/WorkbenchTest.cs",
@@ -1073,16 +973,12 @@
       "sha256": "7476f02eef0c87bfeab169f2ffe2e704363faeaae4bf9f1bda574b1e34f4a0e9"
     },
     {
-      "path": "sp-weapon-customizer.enabled",
-      "sha256": "e056a35db086947e2f5969d747f0a7517bff00c7ffff1f9e7b47b72bfac9d948"
-    },
-    {
       "path": "tools/test-extra-mods.ps1",
       "sha256": "b3183065cfab142bc57841b76bf230bdcbcabcb3e8dadab96f507ffb262b976c"
     },
     {
       "path": "Workbench-Worker.ps1",
-      "sha256": "af0e17bc0bb47aaac61676dea1cc46aaf88f225659026f5468d12a5e2bb928b7"
+      "sha256": "5ed347b12ff4c21817bb621a26527d3c56dc29e8c76781e50a91c6900e9f2735"
     }
   ]
 }
