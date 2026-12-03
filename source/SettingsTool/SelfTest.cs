@@ -21,6 +21,8 @@ namespace AC8Settings {
     ui.ShowPage(8);ui.Window.UpdateLayout();
     Check(((TextBlock)ui.Window.FindName("PageTitle")).Text=="机体加强","Missile page not renamed.");
     Check(!Children(ui.Window).OfType<CheckBox>().Any(x=>AutomationProperties.GetName(x)=="启用特殊武器挂载"),"Removed special-weapon toggle is still visible.");
+    Check(Children(ui.Window).OfType<TextBlock>().Any(x=>x.Text=="可修改比例引导"),"Proportional-guidance heading is missing.");
+    Check(Children(ui.Window).OfType<TextBlock>().Any(x=>x.Text=="控制导弹计算目标提前位置的强度，数值范围 0–1；数值越高，提前量越大。设为 0 只取消提前量修正，不会关闭导弹追踪。下次启动游戏时生效。"),"Proportional-guidance explanation is missing.");
     var fuseBoxes=Children(ui.Window).OfType<CheckBox>().Where(x=>AutomationProperties.GetName(x).EndsWith(" 近炸增强")).ToArray();
     Check(fuseBoxes.Length==11,"Expected eleven per-type fuse switches.");
     fuseBoxes.Single(x=>AutomationProperties.GetName(x)=="MSL 近炸增强").IsChecked=true;

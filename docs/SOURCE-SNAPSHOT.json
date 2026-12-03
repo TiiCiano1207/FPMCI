@@ -890,7 +890,7 @@
     },
     {
       "path": "source/SettingsTool/Guidance.cs",
-      "sha256": "9618fed8359aa7e59a14a7e41b0c99fc3d6b58cf42f487e077daeb9fbedb9e15"
+      "sha256": "3b35a374b83c8be1f65eaa8675add0de97b8d22e14c7840eceec5a2b042b12bf"
     },
     {
       "path": "source/SettingsTool/MainWindow.xaml",
@@ -910,7 +910,7 @@
     },
     {
       "path": "source/SettingsTool/SelfTest.cs",
-      "sha256": "9ba2a840a692aa3be90ca3237d18b0f49862017be62cf940c8e7f991406f0307"
+      "sha256": "ab7a3d10863fcf062e242c82a895c43568c925bf59a6fd67509306808ea3893e"
     },
     {
       "path": "source/SettingsTool/Settings.cs",

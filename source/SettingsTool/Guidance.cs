@@ -92,7 +92,7 @@ namespace AC8Settings {
    if(missileMode=="none")Note("当前为仅鼠标飞控：可以保存导弹设置，下次启用导弹模块时应用。");
    Section("原版 SASM 空爆参考","SASM 原版自带空爆：直击伤害 50、爆炸半径 50 米、范围伤害 30。");
    Note("直击参考为战役单枚基础伤害，未计零件和目标伤害倍率；MSL 在剧情难度下为 56。关闭近炸增强仍保留 SASM 的原版空爆。");
-   Section("按导弹类型编辑","比例引导为提前量，0 不会关闭追踪。开启近炸后可独立编辑三项数值，保存后下次启动生效。");
+   Section("可修改比例引导","控制导弹计算目标提前位置的强度，数值范围 0–1；数值越高，提前量越大。设为 0 只取消提前量修正，不会关闭导弹追踪。下次启动游戏时生效。");
    foreach(var g in Guidance.Specs.Where(x=>!x.Difficulty))GuidanceRow(g);
    var advanced=new Expander{Header="高级 · 难度参数",Foreground=Brush("#142F3C"),Margin=new Thickness(0,23,0,10),FontSize=15,IsExpanded=false};
    var advancedBody=new StackPanel();advanced.Content=advancedBody;body.Children.Add(advanced);
