@@ -8,7 +8,8 @@
 
 ## 机体加强调整
 
-- 移除新版游戏中已经失效的特殊武器挂载整合、工作台开关、启动注入和 SP Weapon Customizer 发行文件。
+- 使用上游 SP Weapon Customizer 2.9 替换旧版 2.6，恢复「特殊武器挂载」工作台开关。新版接管武器所有权、智能物理槽、机库模型和任务内武器生成流程，适配 Steam Build 26581806。
+- 将 UE4SS 更新到 SPWC 2.9 要求的实验版 3.0.1-1181-g83330635；SPWC 的 `UseHighestCapacity` 固定为 `0`，避免和 FPMCI 的携带量模块重复改写弹量。
 - 保留「增加携带量」开关：玩家热焰弹 ×2、特殊武器总弹量 ×1.5；保留比例引导和按弹种近炸设置。
 - 精简携带量说明文字，不再显示「向上取整。零件加成先结算，」。
 
@@ -19,14 +20,15 @@
 
 ## 验证范围
 
-- 已通过原生编译与回归、工作台配置回归、界面回归、资源包校验和启动预检。
-- 上述检查没有启动游戏；Build 26581806 的实际飞行、HUD 显示、携带量和近炸效果仍以游戏内测试为准。
+- 已完成 SPWC 2.9 文件、原生导出、配置兼容性、工作台部署链路和界面回归检查；资源包校验与启动预检通过。
+- 上述检查没有启动游戏；Build 26581806 的特殊武器购买/选择、双 SP 顺序、机库与飞行模型、任务内开火，以及 HUD、携带量和近炸效果仍以游戏内测试为准。
 
 ## English
 
 - Added support and executable validation for Steam Build 26581806 while retaining Builds 25201480 and 26002268.
 - Relocated and signature-guarded native camera, view-cache, aircraft-position, HUD-ammunition and rearm sites, then rebuilt the native mouse-control and capacity modules.
-- Removed the integrated special-weapon loadout feature and SP Weapon Customizer files that became incompatible with the updated game.
+- Replaced the incompatible SP Weapon Customizer 2.6 integration with upstream 2.9 and restored the workbench toggle. Version 2.9 supplies the ownership, smart-slot, hangar-model and mission-weapon pipelines for Build 26581806.
+- Updated UE4SS to experimental 3.0.1-1181-g83330635 as required by SPWC 2.9, with `UseHighestCapacity=0` to avoid overlapping FPMCI's capacity module.
 - Kept the Player Flare ×2 / Special-Weapon Ammo ×1.5 option, proportional guidance and per-missile proximity-fuse controls.
 - Bounded retained inactive-session logs and cleanup records to prevent unbounded disk usage.
-- Native compilation/regressions, workbench configuration/UI regressions, package validation and launch preflight passed. These checks did not launch the game; updated-game flight acceptance remains pending.
+- SPWC files, native exports, compatibility settings and workbench deployment were checked statically; UI regression, package validation and launch preflight passed. These checks do not launch the game; updated-game loadout/model/firing acceptance remains pending.

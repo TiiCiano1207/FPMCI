@@ -16,6 +16,16 @@ foreach($file in Get-ChildItem -LiteralPath $payload -File -Recurse | Sort-Objec
  $entries+=,[pscustomobject]@{Path=$relative;SHA256=(Get-AC8FileHash -LiteralPath $absolute).Hash}
  $known[('payload/'+$relative.Replace('\','/'))]=$true
 }
+$optional=Join-Path $PackageRoot 'optional-mods'
+if(Test-Path -LiteralPath $optional -PathType Container){
+ foreach($file in Get-ChildItem -LiteralPath $optional -File -Recurse | Sort-Object FullName){
+  if($file.Attributes -band [IO.FileAttributes]::ReparsePoint){throw "Linked resource rejected: $($file.FullName)"}
+  $relative=[IO.Path]::GetFullPath($file.FullName).Substring($PackageRoot.Length+1).Replace('\','/')
+  $known[$relative]=$true
+ }
+}
+if(Test-Path -LiteralPath (Join-Path $PackageRoot 'sp-weapon-customizer.enabled') -PathType Leaf){$known['sp-weapon-customizer.enabled']=$true}
+if(Test-Path -LiteralPath (Join-Path $PackageRoot 'carry-capacity-probe.enabled') -PathType Leaf){$known['carry-capacity-probe.enabled']=$true}
 $utf8=New-Object Text.UTF8Encoding($false)
 $updated=@{}
 $updated['payload-manifest.json']=$utf8.GetBytes((ConvertTo-Json -InputObject $entries -Depth 6)+"`n")

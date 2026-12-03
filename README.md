@@ -29,12 +29,12 @@ Download the full release ZIP, extract it outside the game directory, run **AC8W
 ## 1.2.1 更新 / Changes
 
 - **适配游戏 Build 26581806。** 更新原生镜头、HUD 弹量和补给相关定位，并保留 Build 25201480、26002268 的启动校验。
-- **调整机体加强页面。** 移除新版本中已经失效的特殊武器挂载整合；保留玩家热焰弹 ×2、特殊武器总弹量 ×1.5 的「增加携带量」开关，以及比例引导和近炸设置。
+- **恢复特殊武器挂载。** 接入上游 SP Weapon Customizer 2.9，并将 UE4SS 更新至其要求的 3.0.1-1181；保留玩家热焰弹 ×2、特殊武器总弹量 ×1.5 的「增加携带量」开关，以及比例引导和近炸设置。
 - **限制日志留存。** 非活动会话日志、诊断记录和清理摘要使用统一容量限制，避免持续占用硬盘。
 - **验证范围。** 原生编译与回归、工作台配置和界面回归、包校验及启动预检已通过；没有启动游戏，更新后实机验收仍待进行。
 
 - **Game Build 26581806 is supported.** Native camera, HUD-ammunition and rearm locations were updated while startup validation for Builds 25201480 and 26002268 remains available.
-- **Aircraft Enhancement was revised.** The incompatible special-weapon loadout integration was removed. The player flare ×2 / special-weapon ammo ×1.5 toggle, proportional guidance and proximity-fuse controls remain.
+- **Special-weapon loadouts were restored.** Upstream SP Weapon Customizer 2.9 is integrated with its required UE4SS 3.0.1-1181 runtime. The player flare ×2 / special-weapon ammo ×1.5 toggle, proportional guidance and proximity-fuse controls remain.
 - **Retained logs are bounded.** Inactive-session logs, diagnostics and cleanup summaries share capacity limits to prevent unbounded disk usage.
 - **Validation scope:** native compilation/regressions, workbench configuration/UI regressions, package validation and launch preflight passed. The game was not launched; updated-game acceptance remains pending.
 
