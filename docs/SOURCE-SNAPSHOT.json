@@ -1,8 +1,8 @@
 {
   "source_version": "2.4.2",
-  "snapshot_date": "2026-12-03",
-  "native_sha256": "5740288A312F14B490BB05D1DB8436889F071B40DB5D62A93E18A87A3205CFED",
-  "note": "FPMCI 1.2.1 corrective update: Steam Build 26581806 native adaptations retained; special-weapon loadout integration removed completely; UE4SS pinned to the runtime required by the mouse-flight bridge; carry-capacity, guidance and proximity-fuse controls retained; inactive logs bounded. Static integration, UI regression, package validation and launch preflight passed. Updated-game live acceptance remains pending.",
+  "snapshot_date": "2026-12-15",
+  "native_sha256": "769961B190930A297575CEB91D607280521878AC3062909D6188AA662B6559FE",
+  "note": "FPMCI 1.2.2 for Steam Build 27079173. Native camera and capacity signatures checked against the installed executable. Live gameplay validation pending.",
   "files": [
     {
       "path": "Backup-Retention.ps1",
@@ -14,7 +14,11 @@
     },
     {
       "path": "CHANGELOG-1.2.1.md",
-      "sha256": "5764e309e20ef8f4ba3c35e29f9cf381876d9f84e9a3e43630ae9d5f43ef57e3"
+      "sha256": "f856fc49aab7c92a19c764cfecd1cb1e5f814c7fe157dd5a621abeff0856ddb0"
+    },
+    {
+      "path": "CHANGELOG-1.2.2.md",
+      "sha256": "4ba4661b195e2d31550df0f96c46df2f1e43ee3f3d06701d41f8d6d1d49b1264"
     },
     {
       "path": "Check-Package.ps1",
@@ -30,11 +34,11 @@
     },
     {
       "path": "Gui-Core.ps1",
-      "sha256": "0a6d088e0a4391b864f67787c75a6a470322c47dcbf0e243605c1356dabb4d27"
+      "sha256": "a2bef9baf0c28abcccf91f31da0d950b01d2a0804efbacd9673b14d0a89bedfe"
     },
     {
       "path": "Launch-Offline.ps1",
-      "sha256": "6013120ea71f6cb471b98478d095acd21ecb5e1539d22dac012cd3307e42fde1"
+      "sha256": "77528c37b8295f6cf1241e0f322c6cec839a815284211c9aa8119e364ddbc1e8"
     },
     {
       "path": "MouseAim-Settings.ps1",
@@ -42,7 +46,7 @@
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/config.ini",
-      "sha256": "6b94f3e610085e9e31bb0b4b7200df725b943632a6259d0d8d0c4ca871d80770"
+      "sha256": "ab5c357e697bfbeab4599b1d756384747b677d8d3eea0706ecbc11b35c386c3e"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/enabled.txt",
@@ -50,31 +54,31 @@
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/bearing.lua",
-      "sha256": "17d827243b51c3e896b53156e9d05c6aa9edb1d32a4c85fe9a17e6a38e1be751"
+      "sha256": "964c14d41ec442b4372f0c00b820b5383fb78d9b4d11080612ba2a003d16c283"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/cockpit_glass.lua",
-      "sha256": "8a2e3874b0082612320121f74eb8eae1680ecc5ddd699f567c6c657e47a38181"
+      "sha256": "fff5729c675bba2698b7456f0dc5f4efe8800c135dff8a048d94459a380f4a7d"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/config.lua",
-      "sha256": "9669f88f6a9b5ef6a7e0f3d5d771a1bf9d779b8a1a9b8757d6d526bb965b6d54"
+      "sha256": "9d84c8ee289b01936ecbe99dc9babfb7613372e9a96f6c2076af643224fd5e27"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs_funnel.lua",
-      "sha256": "ec117780b27048a74454c8721a6c3a53f701607f9ef20eda3db98c30c6fb5af3"
+      "sha256": "bc80e977e82bf945f33533372a20f83bf9074369ef47b20c3da17a1a0703f316"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs_input.lua",
-      "sha256": "1da2c73b6d1530f1bbf3dbab060d08cb79d248545281e0cd0e6109892d262adf"
+      "sha256": "694d37c1167b5ea622cfe43f67b2f35a61a2a2c4a7f444fb3f61e20f4b4f99f7"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs_pipper.lua",
-      "sha256": "0ed99a77374819cbfdcbd3f02bd3d21415aefaef4a9a76873096a13ed559d748"
+      "sha256": "1660934fcf2690be1b74feed498dd16a423cb1581f9dc8950ca97f8dbe7c23cb"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/eegs.lua",
-      "sha256": "e0c310f1c90d31a8d3b336cdac74aa3c3d8aa93f96fda7e5d7fd18910d02702f"
+      "sha256": "32238b6bcc2b09d961c0bde42f0814757d4fcfe823d086e22cff9210ad3729db"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/enhanced_hud.dll",
@@ -82,15 +86,15 @@
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/flight.lua",
-      "sha256": "c27b0a7370b23de63d9828e9d286a13337b0cee2c90bc75f4c52418c8993ba81"
+      "sha256": "243f50f0bae796d25ec4fdf98de8a6be7a195dfda4121e2b20e21bdfcb8040c8"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/game_layout.lua",
-      "sha256": "1f8c3e6b12340c643a107a00f7ea2b6b6c798860fd2d07cd34e47e94dbec9934"
+      "sha256": "031390caade7b7333e0f6b467810051b8a0efbccfb0a590acb470ff452ddff09"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/hud_bridge.lua",
-      "sha256": "5e524efe244dfb4380800849ec65006d832def5ddd8082784fa295c0ed507722"
+      "sha256": "570235ec67504cd7b03f31752356780ee97f76942d20c2949ba20873fb4b2bd1"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/hud_reflection.lua",
@@ -98,55 +102,55 @@
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/main.lua",
-      "sha256": "46130790ac786e4155acf2f0a546d9694c9cf712c7231490f43a3c4288817539"
+      "sha256": "4ed38641ca5fd4c5e59f764eacc147141567165b076460176e78de05c62633f6"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/mod_settings.lua",
-      "sha256": "9afb2076956aaeaa3ba5c45e4ad1aa6551643767c5fdc291f0e669007ef28b77"
+      "sha256": "a69b0431777b2f23d87340ed5a4c197bd12a976d20bf7a73512c2eeb282ad753"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/notification_symbol.lua",
-      "sha256": "9c1b295afb6d91b6bec2933be30c5930a77468427b0b135cb745df8d81eb14e3"
+      "sha256": "96bae2e5ea66b4c37cc3c0921f7c22d781a2fdf0d574d5e8bf99a792b83a93ba"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/notification_widgets.lua",
-      "sha256": "fbf5172e0719232f89be567d7f0af1700d8c9b858043a23f764e0b80448a47ca"
+      "sha256": "29a96e92180b21772b5fcf3fcfe38d441c7d9567b914b1b26a6ca7420322fc43"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/notifications.lua",
-      "sha256": "970a563caabfd1108f0b1cdb9a804bf1e9cd19a71dde88700402d4a4a86991c6"
+      "sha256": "a6a14b3cb952ff45eaf6e9d091dd353e5f163237e15822ff47853531099d957b"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/pitch_geometry.lua",
-      "sha256": "98b181800d1d4e16a7d223ff110256fb21f15be0d3783e632d6887168e92e082"
+      "sha256": "aece59cf2ca6c12860056bfc17e26b318bf13915c1a86f1c11f0f5930107f259"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/pitch_ladder.lua",
-      "sha256": "cc86416d2015885131c217acc540be3cab170f733fb0a092a810222a4b98db2a"
+      "sha256": "014d22ff36dbc2349c64d3b044e9d3c9b95c43109cb9c4ff126dfcdc5662937c"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/pitch_projection.lua",
-      "sha256": "3b8d0e14379c90d02ff7f0f98fa5ef5df771f14a90b78286e92fb8b58b3b4416"
+      "sha256": "ba20fb0c0ab109b64a60b09c73510e23f72aab2b76cda3e0330ba4843aa4906c"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/readouts.lua",
-      "sha256": "f465314be00c08f92acd5956247a6716f7a693e0a2ba3da3e6cfe14b08261e24"
+      "sha256": "68f3c02e324f4c7006bea2120cb3a36b3486f87ceb6dd82afd4cc6e5e7f69caf"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/scaling.lua",
-      "sha256": "02a25876bf97017054ee75203ab890df835b5f8213d293bce8f1c40773c5c5a7"
+      "sha256": "5d324279c1067fb1a2f29c607064ed27784b1700d9effe9818ba91594b32bdaf"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/target_boxes.lua",
-      "sha256": "27d83d123e9675e8ccec99ab830e00a0acac02a08da0ec0a460fc359d7789964"
+      "sha256": "da4b89ff2556818df29b04b241090ac7c06cc0a1971d21473b9ef3a3f1f337cd"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/third_person_ladder.lua",
-      "sha256": "d7b1c8cee89fdb51fd5137fe2d8d84b34106e5de4fa739c52bd98c6857cb8395"
+      "sha256": "8027dc8862fc9d267da6223c8f029605559432e0f5c5af428167229e4a992d35"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/view_direction.lua",
-      "sha256": "1289c79cc4f218a22c8c9dd9ba141b8b6021092d39b5e1524d02ab268688448c"
+      "sha256": "31a1d25ba1db7eb8d48e4a2445e8927c16c407cd4545ee0bdd76b33b996de915"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/visor_mask.lua",
@@ -162,11 +166,11 @@
     },
     {
       "path": "optional-mods/FPMCICarryCapacity/native/fpmci_capacity.dll",
-      "sha256": "2c20297409873fd9c41a0b29093b3442c8077e4bf6782c79ac57eca3272f3213"
+      "sha256": "b2742a11096fa0a173d2177c721a1db6fdb7cc3c270678a00c76113315b1193b"
     },
     {
       "path": "optional-mods/FPMCICarryCapacity/Scripts/main.lua",
-      "sha256": "1244b5b941f510a99fd348fb444c9e23250dc98049e157a8f309c23342a34b00"
+      "sha256": "1c18352f0bfc70e17568db3a8d7cb157037b46fb9baeb17f7073d2db60a19fe8"
     },
     {
       "path": "PowerShell-Compat.ps1",
@@ -174,15 +178,15 @@
     },
     {
       "path": "source/CarryCapacity/build.cmd",
-      "sha256": "54e1ef5e98a0b3cb58f57e50b3771f3aa44877f342a1dabb16ede82e9b7e9292"
+      "sha256": "1f4471019e78ce99fed1d7956e121f991017d1ab110e09b865893f5c16750fef"
     },
     {
       "path": "source/CarryCapacity/capacity.cpp",
-      "sha256": "fa52c553643661dcbe27e1ecb9e719588eaecd4447436705e7587570f64fe3c0"
+      "sha256": "7878609489981ecd4dd97a0fd013f7c2683fd14d5b9ded8e287ba9e35b4b6135"
     },
     {
       "path": "source/CarryCapacity/capacity.h",
-      "sha256": "5eff8bc57a6fdf517dec144bca2747b49a0f9a30b20497f40aae6be8c04f8d8d"
+      "sha256": "181ccfaa6e04fd3f10b5521b64a9e1c30faf380efc43b5770564424d04fc0109"
     },
     {
       "path": "source/CockpitFOV/Scripts/main.lua",
@@ -190,7 +194,7 @@
     },
     {
       "path": "source/MouseAim/agility_tests.cpp",
-      "sha256": "3ea8918a4b22e3c3d039ef8050b39f0e0bcfd45d7c8f27da57fb66688b4e7c66"
+      "sha256": "87f9546d68375eed5c09565a3b123c46f41333ad66aae5c2e32de441208c31bf"
     },
     {
       "path": "source/MouseAim/build.cmd",
@@ -202,15 +206,15 @@
     },
     {
       "path": "source/MouseAim/camera_return_tests.cpp",
-      "sha256": "9b59c39ac0c909acb3b452fb9434528d02d6e48835c480e6ebb3ed225c5ba0d4"
+      "sha256": "82e9ae6ab75bd95735b350699275eb2c9af70404dced25e4f9f317e4dfe54222"
     },
     {
       "path": "source/MouseAim/capture_adaptation_tests.cpp",
-      "sha256": "bb580dba793a4c3edb2b95bb252d9b3206e95328fae2560e428862a43f2cb9a0"
+      "sha256": "8d10f211233c71da024b1badf55c0b62298a8ef830f329d16ae9636b964ae0fb"
     },
     {
       "path": "source/MouseAim/capture_runtime_tests.cpp",
-      "sha256": "ef496f7c0add18df06e1c86f8b315bce5459080c892eae9de0b5a4afad33a3bf"
+      "sha256": "61766274109b24395e7d94fb0420f62205e8eda33c8cda330a3879f572ef7925"
     },
     {
       "path": "source/MouseAim/check-fix.cmd",
@@ -250,11 +254,11 @@
     },
     {
       "path": "source/MouseAim/gpu_hud_test.cpp",
-      "sha256": "f3a88d5e072dbf0814a83411f3ca4e0ffd8390db7e2c38a02afc5647b1e98586"
+      "sha256": "9c5162ff7dcea6ab9649021b25388c424f3c86fd8652209f968d28cd48520ccd"
     },
     {
       "path": "source/MouseAim/helmet_tests.cpp",
-      "sha256": "a5b064dd3e9b49261238db7a47f3c7a49ed6ca5262e7eb47801d5aae7aaf947e"
+      "sha256": "8592515a14f1d25644f1a2c722dfd9d2c656f086d392ff395ff8850b0d17e755"
     },
     {
       "path": "source/MouseAim/hud_interpolation_tests.cpp",
@@ -406,11 +410,11 @@
     },
     {
       "path": "source/MouseAim/leveling_tests.cpp",
-      "sha256": "55a75743c61655cf02a3b68681a23633fe87cd133e06d5b351866b1496eef278"
+      "sha256": "25a8532004cb9d261c7243b5ef05a7bf5e7d438b894fd3a02aee2346d473842c"
     },
     {
       "path": "source/MouseAim/lua/build_white_hud.py",
-      "sha256": "9f6c80724e830cb10df5181d33561bc3e1753f63b482378f83281b4f92b18701"
+      "sha256": "1207eed3b6b9b7514033e147ee8d2756576742f4b0a5074e6e8c4a1dfdaf68c4"
     },
     {
       "path": "source/MouseAim/lua/gaze_probe.lua",
@@ -434,11 +438,11 @@
     },
     {
       "path": "source/MouseAim/lua/tests/test_helmet.lua",
-      "sha256": "4195a4a2bcc22a2b55f584067325119c6ba5f49c9b736286f99783bb959d0054"
+      "sha256": "6515bcc3e9dd5aa7d50341a13b8ae31cd3a367ac22e623c81301bccb677c9fb5"
     },
     {
       "path": "source/MouseAim/lua/tests/test_native_hud.lua",
-      "sha256": "895dcd138b2321f93befda15317204d6194832b9ad84065949955b18ec2b541c"
+      "sha256": "35ce32b3d7cdbd1afe514ffcb7672bc4cbba7684a52bffcba6331067059d8239"
     },
     {
       "path": "source/MouseAim/modes_tests.cpp",
@@ -466,11 +470,11 @@
     },
     {
       "path": "source/MouseAim/peace_agile_tests.cpp",
-      "sha256": "2d3bb3af772bd1beafc1e8837b49d7624d7b8809767e6f1f6eb9738b275a9040"
+      "sha256": "f762c89c3b1fe41b3a0977f6a36d9ca7eed77ea77a2fb821f24c1cdbc16f7169"
     },
     {
       "path": "source/MouseAim/plane_tests.cpp",
-      "sha256": "6233deb9e1093cedf310ad134d6d8fadcc66f11f1c40130b2fd96a59ffb60887"
+      "sha256": "9dc5da36fa1e1258b69958887ae14d59428dacb9b0df1ec0edf40cd6f28d776f"
     },
     {
       "path": "source/MouseAim/recorder_tests.cpp",
@@ -482,11 +486,11 @@
     },
     {
       "path": "source/MouseAim/runtime_settings_io_tests.cpp",
-      "sha256": "4ab5b06689b8ba55043cb75c2def2158e1b62fb378e028a70d85efbb2c18f1aa"
+      "sha256": "aade5fba10f08620b293d3f78aba0541ba4aa07defcd3d80a9b1a92c81bc2e83"
     },
     {
       "path": "source/MouseAim/runtime_settings_tests.cpp",
-      "sha256": "0dea74f3ffa49e0fdd4bd22dbafb003fba2ade1ceec9aaa64e40e2ba77e9aeda"
+      "sha256": "a3157c07defaab77fee9b6c2a22e9c7afb6d9e020a1ca2bc00b983e5389d607e"
     },
     {
       "path": "source/MouseAim/src/ac8_aircraft_models.h",
@@ -494,11 +498,11 @@
     },
     {
       "path": "source/MouseAim/src/adaptive_assist_runtime.h",
-      "sha256": "90d390915f69e7fd59bed8d67b7fcfc3c064a8bf036a71c7d308e20d728f507f"
+      "sha256": "bc6134a53ac4f5eb1847f871af7a1ca85739d362ee3c981e0d4ec9aaad598e7a"
     },
     {
       "path": "source/MouseAim/src/adaptive_braking.h",
-      "sha256": "3a34974f8b775ab12aad7cf88e4c0a96b0c183cb8cf5db961b20bfe207e38ef9"
+      "sha256": "b9cb5bb03ca5416d456fa27e2e3f61e919f326d132c8471fe4fa10943fe5f6e8"
     },
     {
       "path": "source/MouseAim/src/aim_motion.h",
@@ -514,7 +518,7 @@
     },
     {
       "path": "source/MouseAim/src/capture_adaptation.h",
-      "sha256": "80e37c5b71ee093a9d2b62ff52ac61621d9470b72c2c010bfbf33b22652d2e4b"
+      "sha256": "a3079b36b39810f89a999803016f75a404eecce6da2f9414e7951ff04b47b285"
     },
     {
       "path": "source/MouseAim/src/capture_control.h",
@@ -522,19 +526,19 @@
     },
     {
       "path": "source/MouseAim/src/capture_joint_tests.cpp",
-      "sha256": "a83da5b1b571864ef29b71b00ee3711379847266428227fdad28f4f3c048dc6d"
+      "sha256": "e541efe04b45809cb39751672a5b1fcd7abc017189b3e633336c534961aecca7"
     },
     {
       "path": "source/MouseAim/src/capture_joint.h",
-      "sha256": "8653b520686cbd2f3dc407f8ac8acd323b10f46104ca34a7380096a645acacb3"
+      "sha256": "c71b13e60a4c7480e35d84134b3e6f51fb12109c7a62ac7da3bd45ee3d38dac0"
     },
     {
       "path": "source/MouseAim/src/capture_rate.h",
-      "sha256": "d83977b3855c4532629c5852793c13a4210d879bac1c2a2c0d666106a1ce0c01"
+      "sha256": "d9a51c769a14e9b6595f216d1b7a443cdf262648439d293508114d9539044bce"
     },
     {
       "path": "source/MouseAim/src/capture_roll.h",
-      "sha256": "5f728a260b6ea59bb8ab72967639aa3156eb7e0522514e864b67efc9f2adc14f"
+      "sha256": "4d2b28ed979f137ebc5122a2543626478de711b4e1c74f109b3984953a8cb039"
     },
     {
       "path": "source/MouseAim/src/control_modes.h",
@@ -558,15 +562,15 @@
     },
     {
       "path": "source/MouseAim/src/diagnostic_limits.h",
-      "sha256": "fbc8596b57bf17659f50ed24553fb82bca7e9a14105450630068d70a15602410"
+      "sha256": "d78e3602f3d0e2d98fa3945b3235921421c86e10fce82b6349083857ff2dd616"
     },
     {
       "path": "source/MouseAim/src/fe_control.h",
-      "sha256": "35b364ab128746c482ebae3ecf4e1c8c7ca75c08cd47be36f37a9e88a185235e"
+      "sha256": "c3b5870d7a65a5ed0ade395bc1af5af713c8b37fdbf7c23f14feeb2cdc8b3cfb"
     },
     {
       "path": "source/MouseAim/src/fe_model.h",
-      "sha256": "0959e21238af4db260d37c89a9411e7caf9bfe91b39f1f287305dedee2fa0dc3"
+      "sha256": "200aad66da585208ae25a5be22aa3d912bf6c5de4e6e83a974111a07764956ae"
     },
     {
       "path": "source/MouseAim/src/fe_runtime.h",
@@ -598,15 +602,15 @@
     },
     {
       "path": "source/MouseAim/src/helmet_selection.h",
-      "sha256": "ffa3f2c5bde9fcfb24e765a651bce61953cce91341d211db6cead7dc7a5ac5cc"
+      "sha256": "78be7274d8b155aeb1e7b1624c6cf4a9261300cc7f86f84940369232e2c22492"
     },
     {
       "path": "source/MouseAim/src/hud_frame_cache.h",
-      "sha256": "e70032c8b116ae2d5414b9a75ae0bc6e19cdaced91800da346d1e5e95fdced2f"
+      "sha256": "2e2c261cc6de2e2215cce8e8109b0457c0d0dfacac5cbf75f7acf1608c7e13ef"
     },
     {
       "path": "source/MouseAim/src/hud_geometry.h",
-      "sha256": "2fda9af71b5657d7fb9763d5844616afdb1dbee1af6dc92426da14b580b6411c"
+      "sha256": "2f763680c5e71aab01690f78b9c02ee01368bda30badb7f26c51387fd8ed10b8"
     },
     {
       "path": "source/MouseAim/src/hud_interpolation.h",
@@ -622,7 +626,7 @@
     },
     {
       "path": "source/MouseAim/src/hud_toggles.h",
-      "sha256": "e877b47c206db36983e5fa4cde2fb634a69eb14e87c7b2b9497d0de23dec2000"
+      "sha256": "7a1c9c10ebe379bf46e5651afbf1ad12ed1a05090919878597ccfe312aca7707"
     },
     {
       "path": "source/MouseAim/src/hybrid_hud_policy.h",
@@ -634,11 +638,11 @@
     },
     {
       "path": "source/MouseAim/src/manual_takeover.h",
-      "sha256": "069fc86017552ac5d5935d91a541e2e91593fb171f1363e56774ece60cc9f59e"
+      "sha256": "acaac4d34a4c761abad58210c6037bebba64730ce760bb9a29d994290099387c"
     },
     {
       "path": "source/MouseAim/src/model_control_runtime.h",
-      "sha256": "36edfc227e5e56f9b16a8fd994169e064395d69c8250e45507a3a6c0f4318c68"
+      "sha256": "a1d095732f2cf965085c9333d53a8cab2ea1088bef7e132ba55917a95665e669"
     },
     {
       "path": "source/MouseAim/src/model_control.h",
@@ -646,7 +650,7 @@
     },
     {
       "path": "source/MouseAim/src/model_serving.h",
-      "sha256": "c952d267744c6fa31a9621cb4b957ebfd152ed995d159f5d238df3c3adff53d2"
+      "sha256": "e140a9730d571a0d1bfdd1a414be54943f89a72981e7a79d6668d6edaf6bf46a"
     },
     {
       "path": "source/MouseAim/src/mouse_aim.cpp",
@@ -654,11 +658,11 @@
     },
     {
       "path": "source/MouseAim/src/native_camera.h",
-      "sha256": "13ef26fed476f39c585db29a9042ccd9d7d736077c924e743327bf6912dcfcdf"
+      "sha256": "574ede2673f8c03429c20ff64600d434fea693d01a63790b9519571b1f816d69"
     },
     {
       "path": "source/MouseAim/src/online_assist_runtime.h",
-      "sha256": "b62db5678f4b54738cfc4bb4d04c7b37631e9914ce7d563a89e6167ebad0207a"
+      "sha256": "66c080d823e34a9c3086efed834a71cf94aa7b3b990298ad095dd4af5d864511"
     },
     {
       "path": "source/MouseAim/src/online_learning.h",
@@ -666,7 +670,7 @@
     },
     {
       "path": "source/MouseAim/src/paired_mouse.h",
-      "sha256": "1eb110d347b5b829be6e9b09600ee8a01bb2731c4fe37b3960c37d85ed948265"
+      "sha256": "eb5e07216683231bc2d93ab2edc192f1e079a1bc9495dcd6224d5ac4e25a4849"
     },
     {
       "path": "source/MouseAim/src/peace_agile_control.h",
@@ -674,15 +678,15 @@
     },
     {
       "path": "source/MouseAim/src/robust_intercept_tests.cpp",
-      "sha256": "fffe412b7f9c9eb682d89241841cd039eaeddf4682ed3251263b4359f32f0bae"
+      "sha256": "d55636392067d2266b77d1e6fa7b6cf3e7984dd5e1d374962d93018281d60b6b"
     },
     {
       "path": "source/MouseAim/src/robust_intercept.h",
-      "sha256": "36a813f3d5812de87fdda846e24d8d39f11fb2763588a2276d6683caed7da7f9"
+      "sha256": "7ca4a86b8aa60c015d96188f0f5888ab1f5c4bd8b72eaeeab343ff1ba0d41415"
     },
     {
       "path": "source/MouseAim/src/runtime_settings_io.h",
-      "sha256": "129f7b475bacfe400d1d393cafcd7863b9bd83072eabf4c9d04ee79e9e014be3"
+      "sha256": "5724e71664e80b3a38b52a54abb672e4bce4b88f4e48cfa9a091ac99abf4eb0e"
     },
     {
       "path": "source/MouseAim/src/runtime_settings.h",
@@ -694,11 +698,11 @@
     },
     {
       "path": "source/MouseAim/src/shared_assist_runtime.h",
-      "sha256": "d15faee7722bc4afbc15d0386a93ea7f0d752854e55e56e83b2000c68bf96061"
+      "sha256": "fa98532560b3fab2cfd5ef5a3bbbde2714903f5055940c056eacdeba12bf87b0"
     },
     {
       "path": "source/MouseAim/src/shared_braking.h",
-      "sha256": "d190f095674611fcdd622f5e566bc8851955b3d66d5fb31f956f78ba77d90297"
+      "sha256": "0318feb0e7fb04be032a2546ab393986cdfa0d1197c6d0a814f67652ab9934c3"
     },
     {
       "path": "source/MouseAim/src/smooth_overlay.h",
@@ -706,7 +710,7 @@
     },
     {
       "path": "source/MouseAim/src/terminal_intercept.h",
-      "sha256": "09e836f2e1a13e76731ec0b6fa51a3254687b9df3885d3bc3c9b8759cde59530"
+      "sha256": "fc42d9976f98a7c9772d616d46c434cae67dd04b085044c85f40b49c807be3d0"
     },
     {
       "path": "source/MouseAim/src/ue4ss_lua.def",
@@ -714,11 +718,11 @@
     },
     {
       "path": "source/MouseAim/src/vector_adaptation.h",
-      "sha256": "b433e7ad15421e75f77133c0065ec05f23c1d8e954343a753a33cea39eaadf6d"
+      "sha256": "7f9934011be1a11a1aa90ebd1bb9ee81b870da6f4fe54d45a9b5e9c24c63d6fb"
     },
     {
       "path": "source/MouseAim/src/vector_control.h",
-      "sha256": "9caac95d377e822f0f32872b16501e89d02282e1d5b9c0e699a6e78e8107ae5a"
+      "sha256": "0f4bc166fb2c82b6d25db9095301344d692b4dfb268ae7f23d2ba3602433d29f"
     },
     {
       "path": "source/MouseAim/src/vector_local_bias.h",
@@ -730,11 +734,11 @@
     },
     {
       "path": "source/MouseAim/src/vector_maneuver.h",
-      "sha256": "f20f845a759d0d6f7b7cc1c3261239cb58dbbf4d02a53684aad6c3c202f74663"
+      "sha256": "dda6496f30de156364a726506e631e7298cd5f465a83cf94f31fa7716fe91bad"
     },
     {
       "path": "source/MouseAim/src/vector_pending_pose.h",
-      "sha256": "bc0183b09feea9f3e7ab45d33fb8c8ee3dc82fc70d5ae889194bf5344363ef91"
+      "sha256": "403dbf72fe3b506bdc78178f962a7e4e1e5d377cce096a3cf2640ffcfba6b542"
     },
     {
       "path": "source/MouseAim/src/vector_pitch_authority.h",
@@ -742,11 +746,11 @@
     },
     {
       "path": "source/MouseAim/src/vector_roll.h",
-      "sha256": "4eb832c65c700835313120a1c3f82ba155fefd4607d57838d48a54c8be4649e1"
+      "sha256": "fee14196e3fea67e66f9df9991d0ce62cad7ad12af0f59fcb0bfe8a1534d8e3a"
     },
     {
       "path": "source/MouseAim/src/vector_runtime.h",
-      "sha256": "c9469a8b0adc749c3d2156a046187304b936c881364b2137171ad56c871679e3"
+      "sha256": "8fecbbc7158906c91bdf8634f90fc30cb782d0ed78bc69e08162dc4c1fba4225"
     },
     {
       "path": "source/MouseAim/src/vector_signed_dynamics.h",
@@ -834,7 +838,7 @@
     },
     {
       "path": "source/MouseAim/takeover_logic_tests.cpp",
-      "sha256": "0c7c2e81cb5b64dff65aa90f34d2be209aac8a7f7fef754669a8b204a24d9266"
+      "sha256": "787464a7bdf88656b7ccfcd2bf0a4bfdd5d6ed315977b27ead44ba6b60f0cea6"
     },
     {
       "path": "source/MouseAim/test-gpu.cmd",
@@ -846,7 +850,7 @@
     },
     {
       "path": "source/SettingsTool/AcePilots.cs",
-      "sha256": "d8e18947eb1b241236f1efc4cbc188a353bb61a5e9d07c033808e84b41667fa9"
+      "sha256": "fe8f3c2dc7518de158bf637bdb0b12006d29067b6e3797f5530a069cd9b9cb36"
     },
     {
       "path": "source/SettingsTool/App.cs",
@@ -858,15 +862,15 @@
     },
     {
       "path": "source/SettingsTool/app.manifest",
-      "sha256": "2f7fbbe0f3d9a1ea06a45b2f8bfdbbc965c07964b6b9e4bfe0d0beeb97e99d95"
+      "sha256": "b2b19e0a95fafa64a64a8fa625766dec49c5b7ef80a7b8dfd925e03542bf3162"
     },
     {
       "path": "source/SettingsTool/AssemblyInfo.cs",
-      "sha256": "a9aa31adff8241435c407e4749d5cf94340492e33babc433c8008681583f22db"
+      "sha256": "ac08fbc22680d8cf03462502798f24cd07185eabd2777090d1e06995bdb5f174"
     },
     {
       "path": "source/SettingsTool/Bootstrap.xaml",
-      "sha256": "362814c20aca655783c5f5c92eb6ac15deb85f612530cb282b69150b1f690242"
+      "sha256": "26491e81deb280fcefc58a104c5bb675ee97492719ce070c1c8f8ef09baa548f"
     },
     {
       "path": "source/SettingsTool/build.ps1",
@@ -882,11 +886,11 @@
     },
     {
       "path": "source/SettingsTool/FrameGeneration.cs",
-      "sha256": "5679206f68632856af854bededfe9f524a4d7d013b5597dd35a59b610744467d"
+      "sha256": "1ee45daa18166c43fbc05885f1a49d2c2ad5b6d4a1c5a7177e91f80360c1b97f"
     },
     {
       "path": "source/SettingsTool/FrameGeneration.ps1",
-      "sha256": "768b87365d87a796e698eae5f80cfff961710929484280c4f3e34108a12c119f"
+      "sha256": "4d9052109eae29764c4d93a7af19ef9ed28ab04583248115b19846b04a098ced"
     },
     {
       "path": "source/SettingsTool/Guidance.cs",
@@ -906,7 +910,7 @@
     },
     {
       "path": "source/SettingsTool/Runtime-Settings.ps1",
-      "sha256": "b31e61b7fe84aa7b2b70dd0bff636efcca7b4918512f8166ccf2ecece110ef4c"
+      "sha256": "89ebac48984937c297ea856dde27c7980dbd1c6344d39749a0c6b5338f5aaa4b"
     },
     {
       "path": "source/SettingsTool/SelfTest.cs",
@@ -922,11 +926,11 @@
     },
     {
       "path": "source/SettingsTool/Update-Resources.cmd",
-      "sha256": "a817f17bb1a905c7f9591a377d1064e5e34a35a29811d4ec618ad5c4d094c0fe"
+      "sha256": "9e63df4f4d4c664318337aa633caaf371ef20320c0fbf1cd04d32b4eb17ba0ec"
     },
     {
       "path": "source/SettingsTool/Update-Resources.ps1",
-      "sha256": "cc33e12cba661bf124dbe68f0121aa06dde39bbd12d5109a776bad08ca769e72"
+      "sha256": "0edf98062fce473534de751afdc041cc2a5b6b421b380c9470eb9fce03c75866"
     },
     {
       "path": "source/SettingsTool/Workbench-Worker.ps1",
@@ -934,7 +938,7 @@
     },
     {
       "path": "source/SettingsTool/WorkbenchTest.cs",
-      "sha256": "f9c318b4d6ac2b8ab1cbe05f1cf4d27ae7a19d2021c67cb09fee52e7fb5cece3"
+      "sha256": "a979e8abf0280c7d5f27b79e91d0f26bc5d3564df7ec823ae1f163487b3b7650"
     },
     {
       "path": "source/SettingsTool/WorkbenchUI.cs",
@@ -974,7 +978,7 @@
     },
     {
       "path": "tools/test-extra-mods.ps1",
-      "sha256": "b3183065cfab142bc57841b76bf230bdcbcabcb3e8dadab96f507ffb262b976c"
+      "sha256": "d10b649e979ee8a649cdffdc90179e78be5e79d7cd09399e2d5ae815aa59a0ce"
     },
     {
       "path": "Workbench-Worker.ps1",

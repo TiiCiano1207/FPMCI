@@ -23,7 +23,7 @@ $statePath=Join-Path $root 'active-session.json'
 . (Join-Path $root 'Runtime-Settings.ps1')
 . (Join-Path $root 'Backup-Retention.ps1')
 Assert-AC8NoLinks $w64
-$expectedHashes=@('51510E2A520565DBE81FB0D569E95CD4393077ACAAA859371489B80B8128829F','3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2','388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F')
+$expectedHashes=@('51510E2A520565DBE81FB0D569E95CD4393077ACAAA859371489B80B8128829F','3E47FD42858D1F2B81E59D7F57394A014C0EB6AAF4C02EE3DA351B6A42936BE2','388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F','88BD981083B34E13BE817815C8F708E284FBDF2CA66E2E881DE3DF20362D51D1')
 $operation=$null
 $operation=Enter-AC8Operation $gameRoot
 try {
@@ -79,7 +79,7 @@ if(Test-Path -LiteralPath $statePath){Stop-AC8Problem 'OLD_SESSION' '上一次�
 if(Get-Process -Name AceCombat8 -ErrorAction SilentlyContinue){throw 'Game is already running.'}
 if(!$CheckOnly -and !(Get-Process -Name steam -ErrorAction SilentlyContinue)){throw 'Start Steam first.'}
 $gameHash=if(Test-Path -LiteralPath $exe){(Get-AC8FileHash -LiteralPath $exe).Hash}
-if($gameHash -notin $expectedHashes){throw 'Game build mismatch. Supported builds: 25201480, 26002268 and 26581806. Unknown executables are blocked.'}
+if($gameHash -notin $expectedHashes){throw 'Game build mismatch. Supported builds: 25201480, 26002268, 26581806 and 27079173. Unknown executables are blocked.'}
 foreach($n in 'dwmapi.dll','ue4ss','steam_appid.txt'){
  if(Test-Path -LiteralPath (Join-Path $w64 $n)){Stop-AC8Problem 'LOADER_CONFLICT' "检测到已有加载器：$n" '请从 Steam 或 Start.cmd 进入恢复流程，或运行 Recover-Cleanup.cmd 核对归属后清理。'}
 }
