@@ -1,8 +1,8 @@
 {
   "source_version": "2.4.2",
-  "snapshot_date": "2026-12-15",
-  "native_sha256": "769961B190930A297575CEB91D607280521878AC3062909D6188AA662B6559FE",
-  "note": "FPMCI 1.2.2 for Steam Build 27079173. Native camera and capacity signatures checked against the installed executable. Live gameplay validation pending.",
+  "snapshot_date": "2026-12-16",
+  "native_sha256": "3A9E0B922E637F8E2128D7E667F09E3B98C9A37E4BFE05FDE43F504BF73FC193",
+  "note": "Steam 27079173: 32 Lua guidance fields, independent fuse settings, HMD, HUD and Ace Pilots compatibility. Offline tests only. Live validation pending.",
   "files": [
     {
       "path": "Backup-Retention.ps1",
@@ -22,7 +22,7 @@
     },
     {
       "path": "Check-Package.ps1",
-      "sha256": "284159cd83627086c1579a052a2f36e16185441dc40080cca3db532d2e37b832"
+      "sha256": "47d174c5234384dcad0e767d1c184fe9604066b3d723b27bc8026ac083a1abb2"
     },
     {
       "path": "Cleanup-Core.ps1",
@@ -38,7 +38,7 @@
     },
     {
       "path": "Launch-Offline.ps1",
-      "sha256": "77528c37b8295f6cf1241e0f322c6cec839a815284211c9aa8119e364ddbc1e8"
+      "sha256": "6a043b4d20980558cf55c9b620c86d955bbe9e350fca7719f1075a238823ae0f"
     },
     {
       "path": "MouseAim-Settings.ps1",
@@ -118,7 +118,7 @@
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/notifications.lua",
-      "sha256": "a6a14b3cb952ff45eaf6e9d091dd353e5f163237e15822ff47853531099d957b"
+      "sha256": "78af16b381e9d8a607490df07c4465a6bba3bf0e2fba4db8256fdc7c97928b35"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/pitch_geometry.lua",
@@ -602,7 +602,7 @@
     },
     {
       "path": "source/MouseAim/src/helmet_selection.h",
-      "sha256": "78be7274d8b155aeb1e7b1624c6cf4a9261300cc7f86f84940369232e2c22492"
+      "sha256": "0b1a92463ed5dcaba5876aa7c9d008b6d454ab90e6823543b3659d0f4a570df0"
     },
     {
       "path": "source/MouseAim/src/hud_frame_cache.h",
@@ -866,7 +866,7 @@
     },
     {
       "path": "source/SettingsTool/AssemblyInfo.cs",
-      "sha256": "ac08fbc22680d8cf03462502798f24cd07185eabd2777090d1e06995bdb5f174"
+      "sha256": "31f460cbab71a3079aad9b505278a8c15db67fe06f70fa66d2b251dbd59ae07a"
     },
     {
       "path": "source/SettingsTool/Bootstrap.xaml",
@@ -962,15 +962,11 @@
     },
     {
       "path": "source/SourceInit/Scripts/main.lua",
-      "sha256": "0497a706afc7d170dc6aa351265ebe2985c975be4bc9880f38b10821b4e81215"
+      "sha256": "7deaaf526570e0659ffc27b7714a717fd0cfb8280d4fea120bb705b87fc70b2d"
     },
     {
       "path": "source/SourceInit/Scripts/msl_visuals.lua",
       "sha256": "0f81016aa0b47da715addc0cb879df673f2611e01d29474f02c1519edab5822e"
-    },
-    {
-      "path": "source/SourceInit/Scripts/propnav_bridge.lua",
-      "sha256": "dcc29352477df4364eac232fd85fff77b7191a009a122c5654837dfcdb4421a7"
     },
     {
       "path": "source/UE4SS/shared/UEHelpers/UEHelpers.lua",
@@ -983,6 +979,22 @@
     {
       "path": "Workbench-Worker.ps1",
       "sha256": "5ed347b12ff4c21817bb621a26527d3c56dc29e8c76781e50a91c6900e9f2735"
+    },
+    {
+      "path": "CHANGELOG-1.2.3.md",
+      "sha256": "a525bc653a82d2063aa87c7c9885d4a3f6334f69b4255f5a55968dea434c25f7"
+    },
+    {
+      "path": "tools/test-guidance-fuse.lua",
+      "sha256": "fe0cd5691fff417ccbc57ace10b04ff75bf7cda3658d9e375cf8452e7cc9d910"
+    },
+    {
+      "path": "tools/build-ace-pilots-27079173.py",
+      "sha256": "69973ff1ede919e4e5a2f009afc84638b64d14108396c46f597b433ea346aea4"
+    },
+    {
+      "path": "ue4ss-mods/AcePilotsMod/acepilots_hook-27079173.dll",
+      "sha256": "bc7b46a9de3dbf6d0dcfb0fb4160aa492b189a004597957ccbb42c9953bec11b"
     }
   ]
 }

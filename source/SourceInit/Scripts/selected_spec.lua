@@ -9,24 +9,18 @@ for key in pairs(counts)do
  assert(type(v)=='number' and v==v and v>=0 and v<=1,'Invalid guidance value: '..key)
 end
 for key in pairs(values)do assert(counts[key],'Unknown guidance value: '..tostring(key))end
-local patches,seen={},{}
-local total=0
+local patches,seen,rows={},{},{}
 for _,patch in ipairs(original.patches)do
- local playerLead=patch.field=='HomingForesightAmount' and patch.row:match('^BP_plwp_')
- if not playerLead and patch.field=='HomingForesightAmount' then
-  local p={row=patch.row,field=patch.field,before=patch.before,after=patch.after}
-  if p.field=='HomingForesightAmount' then
-   local token=p.row=='table:C.STORY' and 'STORY' or p.row=='table:EASY' and 'EASY' or p.row:match('^BP_plwp_([a-z0-9]+)_[a-z0-9]+$')
-   token=token and token:upper()
-   assert(token and counts[token],'Unknown guidance profile: '..p.row)
-   p.after=values[token]
-   seen[token]=(seen[token] or 0)+1
-   total=total+1
-  end
-  patches[#patches+1]=p
+ if patch.field=='HomingForesightAmount' then
+  local row=patch.row
+  local key=row=='table:C.STORY' and 'STORY' or row=='table:EASY' and 'EASY' or row:match('^BP_plwp_([a-z0-9]+)_[a-z0-9]+$')
+  key=key and key:upper()
+  assert(key and counts[key] and not rows[row],'Unknown or duplicate guidance profile: '..row)
+  rows[row]=true
+  seen[key]=(seen[key] or 0)+1
+  patches[#patches+1]={row=row,field=patch.field,before=patch.before,after=values[key]}
  end
 end
-assert(total==2,'Guidance specification changed; validate before installation')
-for _,key in ipairs({'STORY','EASY'})do assert(seen[key]==1,'Difficulty profile count changed: '..key)end
-assert(#patches==2,'Selected patch count changed')
+for key,count in pairs(counts)do assert(seen[key]==count,'Guidance profile count changed: '..key)end
+assert(#patches==32,'Guidance specification changed')
 return {profiles=original.profiles,tablePath=original.tablePath,patches=patches}

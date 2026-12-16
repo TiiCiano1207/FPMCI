@@ -15,14 +15,6 @@
  if($values.Count -ne 13){throw 'MissileGuidance.ini must contain all 13 values.'}
  return $values
 }
-function Write-AC8PropNavSettings($Values,[string]$Path) {
- $lines=@('; Generated from FPMCI settings; applied on next launch.','[player]')
- foreach($key in @('MSL','QAAM','SAAM','2AAM','4AAM','6AAM','HCAA','HPAA','HVAA','LAAM','SASM')){
-  $lines+=@(($key.ToLowerInvariant()+' = {'),(' HomingForesightAmount = '+$Values[$key].ToString('0.000',[Globalization.CultureInfo]::InvariantCulture)),' LockonRange =',' MaxRotationAngle =',' MaxHomingAngle =',' LifeTime =','}')
- }
- # No enemy section: retain FPMCI's existing enemy behavior, per upstream docs.
- [IO.File]::WriteAllLines($Path,$lines,[Text.Encoding]::ASCII)
-}
 function Write-AC8MissileGuidance($Values,[string]$Path) {
  $lines=@('-- Generated from MissileGuidance.ini at MOD startup.','return {')
  foreach($key in $Values.Keys){$lines+=' ["'+$key+'"]='+$Values[$key].ToString('0.000',[Globalization.CultureInfo]::InvariantCulture)+','}

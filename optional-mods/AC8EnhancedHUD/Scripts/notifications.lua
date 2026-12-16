@@ -92,6 +92,43 @@ local render = {rva = 0x725df50, bytes = {
     {0x725e825, "\x49\x8b\x04\x24\xb2\x01\x49\x8b\xcc\xff\x90\xc8\x02\x00\x00"},
 }}
 
+-- 27079173 moved the templates by 32 bytes and the live layers by 16.
+-- Keep both layouts separate. Only bind after checking the whole profile.
+local current = os.getenv("FPMCI_GAME_BUILD") == "27079173"
+if current then
+    for _, m in ipairs(messages) do m.base = m.base + 0x20 end
+    initialize.bytes[5][2] = "\x48\x8d\x8b\x18\x0a\x00\x00"
+    initialize.bytes[9][2] = "\x48\x8d\x8b\x68\x0a\x00\x00"
+    initialize.bytes[13][2] = "\x48\x8d\x8b\x90\x0a\x00\x00"
+    assignMessage.rva = 0x7262b40
+    assignMessage.bytes[1][1] = 0x7262b4a
+    assignMessage.bytes[2][1] = 0x7262b69
+    assignMessage.bytes[3][1] = 0x7262b83
+    admit.rva = 0x725a710
+    admit.bytes = {
+        {0x725a73a, "\x4e\x8d\x34\xbd\xda\x00\x00\x00\x4d\x03\xf7\x46\x0f\xb6\x64\xf1\x02\x4e\x8d\x34\xf1"},
+        {0x725ab35, "\x49\x8d\x44\x24\x26\x48\x8d\x04\x80\x4c\x8d\x3c\xc7\x41\x0f\xb6\x06\x41\x38\x07"},
+        {0x725ab4b, "\x41\x8b\x46\x18\x41\x39\x47\x18\x7c\x2c"},
+    }
+    admit.refs[1][1] = 0x725ab5b
+    expire = {rva = 0x72578b5, bytes = {
+        {0x72578b5, "\x4d\x8d\xbe\x04\x06\x00\x00"},
+        {0x72578e3, "\xf3\x41\x0f\x10\x47\x10\x41\x0f\x2f\xc0"},
+        {0x72579c8, "\x41\xc7\x47\x04\x63\x00\x00\x00"},
+        {0x72579f0, "\x41\xc6\x47\xec\x41"},
+        {0x7257a65, "\xf3\x41\x0f\x10\x47\x08\xf3\x0f\x5c\xc7\xf3\x41\x0f\x11\x47\x08"},
+        {0x7257a7d, "\x41\xc7\x47\x04\x63\x00\x00\x00"},
+        {0x7257aa1, "\x41\xc6\x47\xec\x41"},
+        {0x7257aac, "\x49\x83\xc7\x28\x48\x83\xe8\x01"},
+    }}
+    render = {rva = 0x725d1e7, bytes = {
+        {0x725d1e7, "\x49\x8d\x7d\x26\x48\x8d\x3c\xbf\x0f\xb6\x04\xfe\x48\x8d\x56\x08\x88\x44"},
+        {0x725d21d, "\xf3\x0f\x10\x74\xfe\x24\x44\x8b\x74\xfe\x18"},
+        {0x725d24b, "\x41\x0f\x2f\xf5\x76\x2e\x48\x8b\x7c\x24\x58\x48\x85\xff"},
+        {0x725d95d, "\x49\x8b\x04\x24\xb2\x01\x49\x8b\xcc\xff\x90\xc8"},
+    }}
+end
+
 local function bind(api)
     local function register(name, kind, offset)
         local result = api.RegisterCustomProperty({Name = name, Type = api.PropertyTypes[kind],
@@ -102,10 +139,11 @@ local function bind(api)
         register(m.priorityField, "IntProperty", m.base + 0x18)
         register(m.delayField, "FloatProperty", m.base + 0x24)
     end
-    register(layerType, "ByteProperty", 0x608)
-    register(layerPriority, "IntProperty", 0x620)
-    register(layerDelay, "FloatProperty", 0x62c)
-    register(layerRemaining, "FloatProperty", 0x624)
+    local delta = current and 0x10 or 0
+    register(layerType, "ByteProperty", 0x608 + delta)
+    register(layerPriority, "IntProperty", 0x620 + delta)
+    register(layerDelay, "FloatProperty", 0x62c + delta)
+    register(layerRemaining, "FloatProperty", 0x624 + delta)
 end
 
 return function(api, log)

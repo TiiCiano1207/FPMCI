@@ -21,8 +21,10 @@ local MOD_DIR = (debug.getinfo(1, "S").source:match("^@?(.*)[\\/][Ss]cripts[\\/]
 local INI_PATH = MOD_DIR .. "\\acepilots.ini"
 local LOG_PATH = MOD_DIR .. "\\acepilots.log"
 -- The workbench selects the native DLL for the verified game build.
-local hook_name = os.getenv("FPMCI_ACE_PILOTS_BUILD") == "26002268"
-    and "acepilots_hook-26002268.dll" or "acepilots_hook.dll"
+local build = os.getenv("FPMCI_ACE_PILOTS_BUILD")
+local hook_name = build == "27079173" and "acepilots_hook-27079173.dll"
+    or (build == "26002268" or build == "26581806") and "acepilots_hook-26002268.dll"
+    or "acepilots_hook.dll"
 local HOOK_PATH = MOD_DIR .. "\\" .. hook_name
 
 local UNIT_CLASS = "LiveAIGameObject"

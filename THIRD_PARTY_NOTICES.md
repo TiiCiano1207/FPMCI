@@ -42,7 +42,7 @@ Static instance: weight 700 / optical size 36. License: ui/fpmci/fonts/OFL-BigSh
 
 ## Supplied missile modules
 
-FPMCI 1.1.3+ bundles the supplied AC8PropNav 2.3.9 native DLL in release payloads. Its source was not supplied; upstream files, version and SHA256 are retained in docs/upstream/AC8PropNav-2.3.9. The instance-only fuse adaptation derives from the supplied AC8ProximityFuse 0.0.2 Lua files, retained in docs/upstream/AC8ProximityFuse-0.0.2. The root MIT license does not relicense third-party material.
+FPMCI 1.2.3 uses Lua and no longer bundles the native AC8PropNav core. FPMCI 1.1.3 through 1.2.2 bundled the supplied AC8PropNav 2.3.9 native DLL in release payloads. Its source was not supplied; upstream files, version and SHA256 are retained in docs/upstream/AC8PropNav-2.3.9. The instance-only fuse adaptation derives from the supplied AC8ProximityFuse 0.0.2 Lua files, retained in docs/upstream/AC8ProximityFuse-0.0.2. The root MIT license does not relicense third-party material.
 
 ## Extra MOD support
 
@@ -59,3 +59,5 @@ Enhanced Cockpit HUD 0.7.3 by neuclyd. FPMCI adapts the supplied module for the 
 ## Ace Pilots Mod - Branched 1.2
 
 The enemy AI integration also incorporates the supplied [Branched 1.2](https://www.nexusmods.com/acecombat8wingsoftheve/mods/203) files by madcow12, based on the original work by Mike-0000. Third-party components retain their respective rights and notices.
+
+The Build 27079173 Ace Pilots DLL is an FPMCI compatibility variant of the supplied MIT binary. See tools/build-ace-pilots-27079173.py and licenses/AcePilots-MIT.txt.

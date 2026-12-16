@@ -12,6 +12,11 @@ $ue4ss=Join-Path $payload 'Game\Binaries\Win64\ue4ss\UE4SS.dll'
 $expectedUE4SS='680A026890ABB4D0DF2211251F8DEFC1681A584275F1521DCC0FE30AF480006F'
 if(!(Test-Path -LiteralPath $ue4ss -PathType Leaf)){throw 'Incomplete package: missing the pinned UE4SS runtime.'}
 if(![string]::Equals((PackageSHA256 $ue4ss),$expectedUE4SS,[StringComparison]::OrdinalIgnoreCase)){throw 'Incompatible UE4SS runtime: the mouse-flight bridge requires the pinned runtime.'}
+$aceDir=Join-Path $PackageRoot 'ue4ss-mods/AcePilotsMod'
+if(Test-Path -LiteralPath (Join-Path $aceDir 'acepilots_hook-26002268.dll')){
+ $variant=Join-Path $aceDir 'acepilots_hook-27079173.dll'
+ if(!(Test-Path -LiteralPath $variant -PathType Leaf) -or (PackageSHA256 $variant) -ne 'BC7B46A9DE3DBF6D0DCFB0FB4160AA492B189A004597957CCBB42C9953BEC11B'){throw 'Missing or incompatible Ace Pilots module for 27079173.'}
+}
 $manifest=Get-Content -LiteralPath (Join-Path $PackageRoot 'payload-manifest.json') -Raw | ConvertFrom-Json
 $actual=@(Get-ChildItem -LiteralPath $payload -File -Recurse)
 if($actual.Count -ne $manifest.Count){throw 'Payload file count differs from manifest.'}

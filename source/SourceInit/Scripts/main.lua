@@ -8,7 +8,6 @@ local function print(message)
     emitLog(line)
 end
 local source=require('source_init')
-local propnav=require('propnav_bridge')
 local fuse=require('fuse.main')
 local config=require('config')
 local visuals
@@ -41,8 +40,6 @@ local function applyAt(reason)
  end
  local fuseOK,fuseError=pcall(fuse.start)
  if not fuseOK then disabled=true;log('SOURCE_FAILED fuse='..tostring(fuseError));return end
- local started,err=pcall(propnav.start)
- if not started then disabled=true;log('SOURCE_FAILED propnav='..tostring(err));return end
  log('SOURCE_APPLIED mode='..(config.missile_mode or 'full')..' reason='..reason..' verified='..result.verified..' written='..result.written)
  if visuals then
   local ok,err=pcall(visuals.prepare)

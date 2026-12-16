@@ -12,7 +12,7 @@ function Read-FeatureSettings([string]$Path) {
   }
  }
  if($mode -eq 'full'){$mode='guidance'}
- $count=switch($mode){'guidance'{2} 'none'{0}}
+ $count=switch($mode){'guidance'{32} 'none'{0}}
  return [pscustomobject]@{MissileMode=$mode;MissileEnhancement=($mode -ne 'none');ExpectedFields=$count}
 }
 function Install-SelectedUE4SS([string]$PayloadRoot,[string]$Destination,$Features,[string]$GuidancePath=(Join-Path $PSScriptRoot 'MissileGuidance.ini')) {
@@ -34,7 +34,6 @@ function Install-SelectedUE4SS([string]$PayloadRoot,[string]$Destination,$Featur
   Copy-Item -LiteralPath (Join-Path $source 'Mods/AC8SourceInit') -Destination $mods -Recurse
   Write-AC8MissileGuidance $guidance (Join-Path $mods 'AC8SourceInit/Scripts/guidance_values.lua')
   Write-AC8FuseSettings (Read-AC8FuseSettings (Join-Path (Split-Path $GuidancePath) 'ProximityFuse.ini')) (Join-Path $mods 'AC8SourceInit/Scripts/fuse/settings.lua')
-  Write-AC8PropNavSettings $guidance (Join-Path $mods 'AC8SourceInit/Scripts/propnav/AC8PropNav.ini')
   Set-Content -LiteralPath (Join-Path $mods 'AC8SourceInit/Scripts/installation_mode.lua') -Value ("return '"+$Features.MissileMode+"'") -Encoding ASCII
  }
  $lines=@('AC8MouseAim : 1','AC8CockpitFOV : 1')

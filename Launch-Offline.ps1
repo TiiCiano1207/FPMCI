@@ -164,25 +164,33 @@ try {
  $stage='启动游戏'
  $launchArguments=@('-eac-nop-loaded','-nosplash')
  Write-Host ('GAME_ARGUMENTS: '+($launchArguments -join ' '))
- $env:FPMCI_ACE_PILOTS_BUILD=if($gameHash -eq $expectedHashes[0]){'25201480'}else{'26002268'}
+ $env:FPMCI_GAME_BUILD=@('25201480','26002268','26581806','27079173')[[array]::IndexOf($expectedHashes,$gameHash)]
+ $env:FPMCI_ACE_PILOTS_BUILD=$env:FPMCI_GAME_BUILD
  $game=Start-Process -FilePath $exe -WorkingDirectory $w64 -ArgumentList $launchArguments -WindowStyle Normal -PassThru
  Write-AC8Json ([pscustomobject]@{Stage='monitoring';MonitorPID=$PID;GamePID=$game.Id;Time=[DateTime]::UtcNow.ToString('o')}) (Join-Path $results 'monitor-status.json')
  $state.PID=$game.Id
  Write-AC8Json $state $statePath
  # Observe this process and its log only; no game memory/object polling.
  $ready=$false
- $deadline=[DateTime]::UtcNow.AddSeconds(45)
+ $sourceFailed=$false
+ $deadline=[DateTime]::UtcNow.AddSeconds(120)
  $runtimeLog=Join-Path $w64 'ue4ss/UE4SS.log'
  while(!$game.HasExited -and [DateTime]::UtcNow -lt $deadline){
   if(Test-Path -LiteralPath $runtimeLog){
    try {$ready=[bool](Select-String -LiteralPath $runtimeLog -Pattern $readinessPattern -Quiet -ErrorAction Stop)} catch {$ready=$false}
   }
   if($ready){break}
+  if(Test-Path -LiteralPath $runtimeLog){
+   $sourceFailed=[bool](Select-String -LiteralPath $runtimeLog -SimpleMatch '[AC8SourceInit] SOURCE_FAILED' -Quiet -ErrorAction SilentlyContinue)
+   if($sourceFailed){break}
+  }
   [void]$game.WaitForExit(500)
  }
  if($ready){
   if($features.MissileEnhancement){Write-Host ('[SOURCE READY] mode='+$features.MissileMode+' verified='+$features.ExpectedFields+'; actual missile behavior depends on game mechanics.')}else{Write-Host '[MOUSE READY] Mouse module loaded; original missile behavior preserved.'}
   Write-Host $banner.Ready
+ }elseif($sourceFailed){
+  Write-Host '[SOURCE FAILED] Initialization failed. Inspect AC8SourceInit in UE4SS.log.'
  }elseif(!$game.HasExited){
   Write-Host '[NOT READY] The selected feature set has not reported readiness. Check the archived log.'
  }else{
