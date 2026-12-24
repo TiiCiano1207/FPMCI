@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
-  "status": "release-1.2.3",
-  "game_build": "27079173",
-  "game_sha256": "88BD981083B34E13BE817815C8F708E284FBDF2CA66E2E881DE3DF20362D51D1",
+  "version": "1.2.4",
+  "status": "release-1.2.4",
+  "game_build": "27524536",
+  "game_sha256": "B44172256587EC1C297AE4984575483CF834CE06B716F1B36A64C5805E4B1634",
   "steam_app_id": 2288340,
   "native_controller_version": "2.4.3 (WAR 13.8; input/camera fixes)",
   "functional_baseline": "2.4.1",
@@ -17,13 +17,13 @@
     "4": 3,
     "5": 3
   },
-  "native_sha256": "3a9e0b922e637f8e2128d7e667f09e3b98c9a37e4bfe05fde43f504bf73fc193",
+  "native_sha256": "da8afb92a4521cddfb736b3e678b567d92a2dcb4a84aefaa87937f7c722933cb",
   "local_customization": "Cockpit mouse control, aircraft-relative C head look, smooth camera roll return; release 1.0 launcher UI and persistent in-game preferences. Original flight calculations and online behavior retained. FPMCI 1.1.6: shared FOV-aware head/ring input; manual focus retains flight; continuous camera/FOV return.",
-  "settings_tool_version": "1.2.3",
+  "settings_tool_version": "1.2.4",
   "distribution": "external-resources",
   "ue4ss_runtime": "3.0.1-1152-ge3ba1016",
-  "camera_patch_version": "2.2.2-build27079173",
-  "release_version": "1.2.3",
+  "camera_patch_version": "2.2.3-build27524536",
+  "release_version": "1.2.4",
   "cleanup_patch": "FOV ownership recognition and GUI-selected path fix",
   "frame_generation": "NVIDIA DLSS-G; two-key Engine.ini merge on MOD startup",
   "missile_guidance_editor": "1.0-guidance-1; 13 numeric values, next-launch application",
@@ -47,10 +47,14 @@
     {
       "build": "27079173",
       "sha256": "88BD981083B34E13BE817815C8F708E284FBDF2CA66E2E881DE3DF20362D51D1"
+    },
+    {
+      "build": "27524536",
+      "sha256": "B44172256587EC1C297AE4984575483CF834CE06B716F1B36A64C5805E4B1634"
     }
   ],
   "frame_generation_editor": "Common settings switch, default off, saved for next launch",
-  "runtime_validation": "Steam 27079173: 32 Lua guidance fields, independent fuse settings, HMD, HUD and Ace Pilots compatibility. Offline tests only. Live validation pending.",
+  "runtime_validation": "Steam 27524536. Offline panel, Lua and native compatibility checks. Live mission validation pending.",
   "display_name": "FPMCI",
   "display_full_name": "First-Person Mouse Control Integration",
   "ui_style": "Single light aviation briefing theme; Big Shoulders headings; native WPF controls",

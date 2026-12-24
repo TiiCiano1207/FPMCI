@@ -1,8 +1,8 @@
 {
   "source_version": "2.4.2",
-  "snapshot_date": "2026-12-16",
-  "native_sha256": "3A9E0B922E637F8E2128D7E667F09E3B98C9A37E4BFE05FDE43F504BF73FC193",
-  "note": "Steam 27079173: 32 Lua guidance fields, independent fuse settings, HMD, HUD and Ace Pilots compatibility. Offline tests only. Live validation pending.",
+  "snapshot_date": "2026-12-25",
+  "native_sha256": "DA8AFB92A4521CDDFB736B3E678B567D92A2DCB4A84AEFAA87937F7C722933CB",
+  "note": "Steam 27524536. Offline panel, Lua and native compatibility checks. Live mission validation pending.",
   "files": [
     {
       "path": "Backup-Retention.ps1",
@@ -22,7 +22,7 @@
     },
     {
       "path": "Check-Package.ps1",
-      "sha256": "47d174c5234384dcad0e767d1c184fe9604066b3d723b27bc8026ac083a1abb2"
+      "sha256": "881bc8d59ed10ae81df4499d2c0e70341484523849fc005aabac5af49e0d1e3b"
     },
     {
       "path": "Cleanup-Core.ps1",
@@ -34,11 +34,11 @@
     },
     {
       "path": "Gui-Core.ps1",
-      "sha256": "a2bef9baf0c28abcccf91f31da0d950b01d2a0804efbacd9673b14d0a89bedfe"
+      "sha256": "1a6decf816cc2df218cda0d69245a5f390a566a2ee2ad7097cb75d5c4cbf6b2f"
     },
     {
       "path": "Launch-Offline.ps1",
-      "sha256": "6a043b4d20980558cf55c9b620c86d955bbe9e350fca7719f1075a238823ae0f"
+      "sha256": "9438e7051f8fa24ada258eaefe8a1522d0202da4bd2b110ce9f0b57ea300daff"
     },
     {
       "path": "MouseAim-Settings.ps1",
@@ -118,7 +118,7 @@
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/notifications.lua",
-      "sha256": "78af16b381e9d8a607490df07c4465a6bba3bf0e2fba4db8256fdc7c97928b35"
+      "sha256": "b74e886103db7991a6b7e59de6991b40ee9b3a16b630b73531fc62f7ab68d0bd"
     },
     {
       "path": "optional-mods/AC8EnhancedHUD/Scripts/pitch_geometry.lua",
@@ -182,7 +182,7 @@
     },
     {
       "path": "source/CarryCapacity/capacity.cpp",
-      "sha256": "7878609489981ecd4dd97a0fd013f7c2683fd14d5b9ded8e287ba9e35b4b6135"
+      "sha256": "b061a0282b63c1dedcc2f2c41ea1cedf5765b9018e6c0c9e164add74f861c92a"
     },
     {
       "path": "source/CarryCapacity/capacity.h",
@@ -602,7 +602,7 @@
     },
     {
       "path": "source/MouseAim/src/helmet_selection.h",
-      "sha256": "0b1a92463ed5dcaba5876aa7c9d008b6d454ab90e6823543b3659d0f4a570df0"
+      "sha256": "b56b77f98204f3e94343202a1682301e71dde96e6443a3625f7010de06229d8f"
     },
     {
       "path": "source/MouseAim/src/hud_frame_cache.h",
@@ -658,7 +658,7 @@
     },
     {
       "path": "source/MouseAim/src/native_camera.h",
-      "sha256": "574ede2673f8c03429c20ff64600d434fea693d01a63790b9519571b1f816d69"
+      "sha256": "a23af488282ba7dc37f6a864d4589daa032a4f079c0f84a1f7549773d3a1bbab"
     },
     {
       "path": "source/MouseAim/src/online_assist_runtime.h",
@@ -866,7 +866,7 @@
     },
     {
       "path": "source/SettingsTool/AssemblyInfo.cs",
-      "sha256": "31f460cbab71a3079aad9b505278a8c15db67fe06f70fa66d2b251dbd59ae07a"
+      "sha256": "7a92f9cdeeaf05b7cc965ff13868e41c60b5d844c88e33d331f040171fcefdae"
     },
     {
       "path": "source/SettingsTool/Bootstrap.xaml",
@@ -995,6 +995,10 @@
     {
       "path": "ue4ss-mods/AcePilotsMod/acepilots_hook-27079173.dll",
       "sha256": "bc7b46a9de3dbf6d0dcfb0fb4160aa492b189a004597957ccbb42c9953bec11b"
+    },
+    {
+      "path": "CHANGELOG-1.2.4.md",
+      "sha256": "1a43c39b82da2bde07b829eeef6ed9e0b8baefd4db1ad0b3d27962cda69fdbb9"
     }
   ]
 }

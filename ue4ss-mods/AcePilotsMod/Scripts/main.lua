@@ -22,7 +22,7 @@ local INI_PATH = MOD_DIR .. "\\acepilots.ini"
 local LOG_PATH = MOD_DIR .. "\\acepilots.log"
 -- The workbench selects the native DLL for the verified game build.
 local build = os.getenv("FPMCI_ACE_PILOTS_BUILD")
-local hook_name = build == "27079173" and "acepilots_hook-27079173.dll"
+local hook_name = (build == "27079173" or build == "27524536") and "acepilots_hook-27079173.dll"
     or (build == "26002268" or build == "26581806") and "acepilots_hook-26002268.dll"
     or "acepilots_hook.dll"
 local HOOK_PATH = MOD_DIR .. "\\" .. hook_name

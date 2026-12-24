@@ -25,7 +25,7 @@
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\ac8_mouse_aim_010.dll",
-    "SHA256": "3A9E0B922E637F8E2128D7E667F09E3B98C9A37E4BFE05FDE43F504BF73FC193"
+    "SHA256": "DA8AFB92A4521CDDFB736B3E678B567D92A2DCB4A84AEFAA87937F7C722933CB"
   },
   {
     "Path": "Game\\Binaries\\Win64\\ue4ss\\Mods\\AC8MouseAim\\Scripts\\camera-settings.lua",

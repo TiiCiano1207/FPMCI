@@ -1,3 +1,7 @@
+## FPMCI 1.2.4
+
+[查看更新说明](CHANGELOG-1.2.4.md)。
+
 ## FPMCI 1.2.3
 
 [查看完整更新说明](CHANGELOG-1.2.3.md)。

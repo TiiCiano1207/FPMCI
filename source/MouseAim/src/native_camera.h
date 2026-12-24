@@ -9,7 +9,8 @@ constexpr NativeCameraLayout native_camera_layouts[]={
     {0x6AA0E27D,0x2195A000,0xC9D3160,0x70C8ED0,0x48FC6B0,0x3FD7449}, // Build 25201480
     {0x6AD2D0A7,0x215A2000,0xC9BCE20,0x70B4960,0x48EF260,0x3FCABC9}, // Build 26002268
     {0x6AF3D2BA,0x215F4000,0xC9E94E0,0x70BB590,0x48F1170,0x3FC1C29}, // Build 26581806
-    {0x6B0FA083,0x217A4000,0xC9DE080,0x70B4480,0x48ED0F0,0x3FBE579}  // Build 27079173
+    {0x6B0FA083,0x217A4000,0xC9DE080,0x70B4480,0x48ED0F0,0x3FBE579}, // Build 27079173
+    {0x6B25F8F8,0x2047F000,0xC9DE080,0x70B4480,0x48ED0F0,0x3FBE579}  // Build 27524536
 };
 uintptr_t native_camera_vtable_rva=0;
 struct CameraCommand { uintptr_t manager=0,pawn=0; double p=0,y=0,r=0; ULONGLONG tick=0; bool stock_view=false,follow_first_person=false; };

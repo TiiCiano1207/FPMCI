@@ -2,7 +2,7 @@
   "deploymentAllowed": true,
   "candidateOnly": false,
   "releaseAccepted": false,
-  "scope": "Steam 27079173: 32 Lua guidance fields, independent fuse settings, HMD, HUD and Ace Pilots compatibility. Offline tests only. Live validation pending.",
+  "scope": "Steam 27524536. Offline panel, Lua and native compatibility checks. Live mission validation pending.",
   "nativeControllerVersion": "2.4.2",
-  "gameBuild": "27079173"
+  "gameBuild": "27524536"
 }

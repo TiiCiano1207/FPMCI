@@ -1,4 +1,4 @@
-// AC8 builds 25201480 and 27079173. SelectTarget(bool bForcedSelect, LiveGameObject*
+// AC8 builds 25201480, 27079173 and 27524536. SelectTarget(bool bForcedSelect, LiveGameObject*
 // OverrideTarget, bool bForceBroadcast). Only the player release call site is
 // eligible; automatic, scripted and weapon-change calls retain stock behavior.
 #include <intrin.h>
@@ -73,7 +73,9 @@ bool install() {
     const unsigned char caller[]={0x48,0x8b,0x8b,0xe8,0x1a,0,0,0x45,0x33,0xc9,0x45,0x33,0xc0,0x33,0xd2,0xe8};
     auto dos=reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
     auto nt=reinterpret_cast<const IMAGE_NT_HEADERS64*>(base+dos->e_lfanew);
-    const bool current=nt->FileHeader.TimeDateStamp==0x6B0FA083 && nt->OptionalHeader.SizeOfImage==0x217A4000;
+    const bool current=
+        (nt->FileHeader.TimeDateStamp==0x6B0FA083 && nt->OptionalHeader.SizeOfImage==0x217A4000) ||
+        (nt->FileHeader.TimeDateStamp==0x6B25F8F8 && nt->OptionalHeader.SizeOfImage==0x2047F000);
     const uintptr_t select_rva=current?0x7287250:0x7296f40;
     release_return_rva=current?0x7d65eb0:0x7d630e0;
     bool match=false;

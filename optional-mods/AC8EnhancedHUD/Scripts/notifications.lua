@@ -94,7 +94,8 @@ local render = {rva = 0x725df50, bytes = {
 
 -- 27079173 moved the templates by 32 bytes and the live layers by 16.
 -- Keep both layouts separate. Only bind after checking the whole profile.
-local current = os.getenv("FPMCI_GAME_BUILD") == "27079173"
+local build = os.getenv("FPMCI_GAME_BUILD")
+local current = build == "27079173" or build == "27524536"
 if current then
     for _, m in ipairs(messages) do m.base = m.base + 0x20 end
     initialize.bytes[5][2] = "\x48\x8d\x8b\x18\x0a\x00\x00"

@@ -15,7 +15,7 @@ if(![string]::Equals((PackageSHA256 $ue4ss),$expectedUE4SS,[StringComparison]::O
 $aceDir=Join-Path $PackageRoot 'ue4ss-mods/AcePilotsMod'
 if(Test-Path -LiteralPath (Join-Path $aceDir 'acepilots_hook-26002268.dll')){
  $variant=Join-Path $aceDir 'acepilots_hook-27079173.dll'
- if(!(Test-Path -LiteralPath $variant -PathType Leaf) -or (PackageSHA256 $variant) -ne 'BC7B46A9DE3DBF6D0DCFB0FB4160AA492B189A004597957CCBB42C9953BEC11B'){throw 'Missing or incompatible Ace Pilots module for 27079173.'}
+ if(!(Test-Path -LiteralPath $variant -PathType Leaf) -or (PackageSHA256 $variant) -ne 'BC7B46A9DE3DBF6D0DCFB0FB4160AA492B189A004597957CCBB42C9953BEC11B'){throw 'Missing or incompatible Ace Pilots module for 27079173 / 27524536.'}
 }
 $manifest=Get-Content -LiteralPath (Join-Path $PackageRoot 'payload-manifest.json') -Raw | ConvertFrom-Json
 $actual=@(Get-ChildItem -LiteralPath $payload -File -Recurse)
